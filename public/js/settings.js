@@ -4,7 +4,7 @@ import { TRANSLATORS } from "./models.js";
 const KEY = "mandarin-live:settings";
 
 const DEFAULTS = {
-  transcriber: "gemini-live-1",
+  transcriber: "gemini-transcribe-live-1",
   keys: {},
   extras: { azureEndpoint: "", alibabaWorkspace: "" },
   translator: "openrouter",
