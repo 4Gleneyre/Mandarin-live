@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Mandarin Live</title>
+    <meta name="description" content="Live Mandarin transcription and English translation" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mandarin Live" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Sign in -->
+    <section id="auth" class="auth" hidden>
+      <form id="auth-form" class="auth-card">
+        <div class="brand"><span class="brand-mark">中</span><span>Mandarin Live</span></div>
+        <p class="muted" id="auth-sub">Sign in to keep your transcripts on every device.</p>
+        <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32" /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" /></label>
+        <label id="code-row" hidden>Invite code<input name="code" autocomplete="off" /></label>
+        <p class="error" id="auth-error" role="alert"></p>
+        <button class="btn primary wide" type="submit" id="auth-submit">Sign in</button>
+        <button class="btn link" type="button" id="auth-toggle">New here? Create an account</button>
+      </form>
+    </section>
+
+    <!-- App -->
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="open-history" aria-label="Past sessions">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <button class="model-chip" id="open-models" aria-label="Choose transcription model">
+          <span class="chip-label">Model</span>
+          <span id="model-name">Gemini Live 1</span>
+          <svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+        <button class="icon-btn" id="open-settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+        </button>
+      </header>
+
+      <div class="viewing-bar" id="viewing-bar" hidden>
+        <button class="btn small" id="back-live">← Live</button>
+        <span id="viewing-title" class="viewing-title"></span>
+      </div>
+
+      <main id="transcript" class="transcript" aria-live="polite">
+        <div class="empty" id="empty">
+          <div class="empty-mark">中 → EN</div>
+          <p>Tap the mic and speak Mandarin.<br />The transcript and English translation appear here as you talk.</p>
+        </div>
+      </main>
+
+      <button class="jump" id="jump" hidden>Jump to live ↓</button>
+
+      <footer class="bottombar">
+        <div class="status-row">
+          <span class="dot" id="status-dot"></span>
+          <span id="status">Ready</span>
+          <span class="spacer"></span>
+          <label class="toggle"><input type="checkbox" id="pinyin-toggle" /> Pinyin</label>
+        </div>
+        <div class="controls">
+          <button class="btn ghost" id="copy-btn" aria-label="Copy transcript">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+            <span>Copy</span>
+          </button>
+          <button class="mic" id="mic-btn" aria-label="Start listening">
+            <span class="mic-level" id="mic-level"></span>
+            <svg viewBox="0 0 24 24" class="mic-icon"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            <svg viewBox="0 0 24 24" class="stop-icon"><rect x="7" y="7" width="10" height="10" rx="2" /></svg>
+          </button>
+          <button class="btn ghost" id="clear-btn" aria-label="Clear and start a new session">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            <span>New</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- History drawer -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="history" aria-label="Past sessions" hidden>
+      <div class="drawer-head">
+        <h2>Sessions</h2>
+        <button class="icon-btn" id="close-history" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <input class="search" id="history-search" type="search" placeholder="Search transcripts" />
+      <ul class="history-list" id="history-list"></ul>
+      <div class="drawer-foot muted" id="account-line"></div>
+    </aside>
+
+    <!-- Sheets -->
+    <div class="sheet" id="models-sheet" role="dialog" aria-label="Transcription model" hidden></div>
+    <div class="sheet" id="settings-sheet" role="dialog" aria-label="Settings" hidden></div>
+    <div class="sheet" id="session-sheet" role="dialog" aria-label="Session" hidden></div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <input type="file" id="file-input" accept="audio/*,video/*" hidden />
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
