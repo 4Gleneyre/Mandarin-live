@@ -1,7 +1,7 @@
 // Transcription proxy for providers whose APIs browsers can't call directly.
 // POST {provider, model, audio: base64 WAV (16 kHz mono), endpoint?, workspace?}
 // with the user's own provider key in the x-provider-key header. Nothing is stored.
-import { currentUser, json, sameOrigin } from "./_lib.js";
+import { currentUser, json, rateLimit, sameOrigin, SERVER_KEYS } from "./_lib.js";
 
 const MAX_AUDIO_BYTES = 3_000_000; // ~90 s of 16 kHz mono WAV
 
@@ -20,6 +20,36 @@ async function readError(response) {
 }
 
 const PROVIDERS = {
+  // Any audio-capable OpenRouter model; the only provider that can use the app's shared key.
+  async openrouter({ key, model, bytes }) {
+    if (!/^[\w./:-]{2,100}$/.test(model)) return { status: 400, error: "Bad model name." };
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json", "X-Title": "Mandarin Live" },
+      body: JSON.stringify({
+        model,
+        temperature: 0,
+        max_tokens: 1500,
+        reasoning: { effort: "minimal" },
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                text: "Transcribe this Mandarin Chinese speech verbatim in Simplified Chinese characters with punctuation. Output only the transcript. If there is no speech, output nothing.",
+              },
+              { type: "input_audio", input_audio: { data: Buffer.from(bytes).toString("base64"), format: "wav" } },
+            ],
+          },
+        ],
+      }),
+    });
+    if (!r.ok) return { status: r.status, error: await readError(r) };
+    const data = await r.json();
+    return { text: String(data.choices?.[0]?.message?.content ?? "").replace(/\s*\n\s*/g, "") };
+  },
+
   async elevenlabs({ key, model, bytes }) {
     const form = new FormData();
     form.append("model_id", model || "scribe_v3");
@@ -133,11 +163,16 @@ export async function POST(request) {
   if (!sameOrigin(request)) return json({ error: "Cross-site request refused." }, 403);
   const user = await currentUser(request);
   if (!user) return json({ error: "Sign in first." }, 401);
-  const key = request.headers.get("x-provider-key")?.trim();
-  if (!key) return json({ error: "Add this provider's API key in settings." }, 400);
   const body = await request.json().catch(() => null);
   const run = body && PROVIDERS[body.provider];
   if (!run) return json({ error: "Unknown provider." }, 400);
+  let key = request.headers.get("x-provider-key")?.trim();
+  if (!key && body.provider === "openrouter" && SERVER_KEYS.openrouter) {
+    const limited = await rateLimit(user.id, "stt");
+    if (limited) return limited;
+    key = SERVER_KEYS.openrouter;
+  }
+  if (!key) return json({ error: "Add this provider's API key in settings." }, 400);
   const bytes = Buffer.from(String(body.audio ?? ""), "base64");
   if (bytes.length < 1000) return json({ text: "" });
   if (bytes.length > MAX_AUDIO_BYTES) return json({ error: "Audio clip too long." }, 413);

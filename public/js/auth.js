@@ -34,7 +34,7 @@ export async function initAuth({ onSignedIn }) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Couldn't sign in.");
       form.password.value = "";
-      onSignedIn(data.user);
+      onSignedIn(data.user, data.serverKeys);
     } catch (error) {
       $("auth-error").textContent = error.message;
     } finally {
@@ -46,7 +46,7 @@ export async function initAuth({ onSignedIn }) {
     const response = await fetch("/api/auth");
     const data = await response.json();
     needsCode = data.signupNeedsCode;
-    if (data.user) return onSignedIn(data.user);
+    if (data.user) return onSignedIn(data.user, data.serverKeys);
   } catch {
     $("auth-error").textContent = "Can't reach the server. Check your connection.";
   }

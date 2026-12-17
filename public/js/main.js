@@ -17,6 +17,7 @@ export const state = {
   viewing: null, // a past session opened from history
   running: false,
   busy: false,
+  serverKeys: {}, // providers the app's own keys cover: {google, openrouter}
 };
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -162,7 +163,9 @@ async function translateSegment(session, sink, id) {
   const idx = session.segments.indexOf(seg);
   const context = session.segments.slice(Math.max(0, idx - 3), idx).filter((x) => x.zh).map((x) => tidyZh(x.zh));
   try {
-    const en = await translateText({ engine, model: s.translatorModels[engine], key: s.keys[TRANSLATORS[engine].key], zh: tidyZh(seg.zh), context });
+    const key = s.keys[TRANSLATORS[engine].key] || "";
+    if (!key && !state.serverKeys[TRANSLATORS[engine].key]) throw new Error(`Add a ${TRANSLATORS[engine].name} key in settings to translate.`);
+    const en = await translateText({ engine, model: s.translatorModels[engine], key, zh: tidyZh(seg.zh), context });
     sink.update(id, { en, translating: false });
   } catch (error) {
     sink.update(id, { translating: false, error: error.message });
@@ -178,8 +181,9 @@ let engine = null;
 function buildEngine(session) {
   const s = state.settings;
   const t = byId(s.transcriber);
-  const key = s.keys[t.key];
-  if (!key) throw new Error(`Add your ${t.vendor} key to use ${t.name}.`);
+  // The person's own key if they entered one, else the app's shared key through the server ("").
+  const key = s.keys[t.key] || "";
+  if (!key && !state.serverKeys[t.key]) throw new Error(`Add your ${t.vendor} key to use ${t.name}.`);
   if (t.extra === "azureEndpoint" && !s.extras.azureEndpoint) throw new Error("Add your Azure resource name for MAI-Transcribe.");
   const sink = makeSink(session, t.name);
   const translate = (id) => translateSegment(session, sink, id);
@@ -335,8 +339,9 @@ function wire() {
   });
 }
 
-async function onSignedIn(user) {
+async function onSignedIn(user, serverKeys = {}) {
   state.user = user;
+  state.serverKeys = serverKeys;
   await openStore(user.id);
   $("auth").hidden = true;
   $("app").hidden = false;

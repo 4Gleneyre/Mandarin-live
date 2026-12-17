@@ -20,14 +20,16 @@ export function closeSheets() {
 const head = (title) =>
   `<div class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
 
-const hasKey = (t) => Boolean(state.settings.keys[t.key]) && (!t.extra || Boolean(state.settings.extras[t.extra]));
+const ownKey = (t) => Boolean(state.settings.keys[t.key]) && (!t.extra || Boolean(state.settings.extras[t.extra]));
+const sharedKey = (t) => Boolean(state.serverKeys[t.key]);
+const hasKey = (t) => ownKey(t) || sharedKey(t);
 
 function keyFields(keyName, { inline } = {}) {
   const k = KEYS[keyName];
   const extra = Object.entries(EXTRAS).find(([, e]) => e.forKey === keyName);
   return `<label class="field"><span>${esc(k.label)}</span>
       <input type="password" autocomplete="off" spellcheck="false" data-key="${keyName}" value="${esc(state.settings.keys[keyName] ?? "")}" placeholder="${esc(k.placeholder)}" />
-      <span class="help">Get one at ${esc(k.help)}. Stored only on this device.</span></label>
+      <span class="help">${state.serverKeys[keyName] ? "Optional: leave blank to use the app's shared key. " : ""}Get one at ${esc(k.help)}. Stored only on this device.</span></label>
     ${extra ? `<label class="field"><span>${esc(extra[1].label)}</span><input data-extra="${extra[0]}" value="${esc(state.settings.extras[extra[0]] ?? "")}" placeholder="${esc(extra[1].placeholder)}" autocapitalize="none" spellcheck="false" /></label>` : ""}
     ${inline ? `<button class="btn primary" data-use>Save and use</button>` : ""}`;
 }
@@ -59,7 +61,7 @@ export function openModels(expand) {
       return `<button class="opt ${t.id === current ? "selected" : ""}" data-id="${t.id}">
           <span class="o-name">${esc(t.name)}</span>
           <span class="o-sub">${esc(t.vendor)}${t.wer ? ` · ${t.wer}% WER` : ""}${t.note ? ` · ${esc(t.note)}` : ""}</span>
-          <span class="o-badge ${ok ? "ok" : ""}">${ok ? "✓ Key set" : "Needs key"}</span>
+          <span class="o-badge ${ok ? "ok" : ""}">${ownKey(t) ? "✓ Your key" : sharedKey(t) ? "✓ Ready" : "Needs key"}</span>
         </button>${open === t.id && !ok ? `<div class="key-inline" data-for="${t.id}">${keyFields(t.key, { inline: true })}</div>` : ""}`;
     }).join("") +
     `<p class="muted" style="font-size:12px">Gemini Live 1 translates on its own. Every other model's transcript is translated by ${esc(TRANSLATORS[state.settings.translator].name)} (change in Settings).</p>`;
@@ -105,7 +107,7 @@ export function openSettings() {
      <div class="row"><span>Side by side on wide screens</span><input type="checkbox" id="set-side" ${s.sideBySide ? "checked" : ""} /></div>
      <div class="row"><span>Speak the English aloud (Gemini Live 1)</span><input type="checkbox" id="set-speak" ${s.speak ? "checked" : ""} /></div>
      <h3>API keys</h3>
-     <p class="muted" style="font-size:13px;margin-top:0">Saved only in this browser on this device, and sent only to each provider (models other than Gemini and OpenRouter pass through this app's server, which keeps nothing).</p>
+     <p class="muted" style="font-size:13px;margin-top:0">Gemini and OpenRouter work without a key here: the app uses its own. Keys you add are saved only in this browser and sent only to that provider (some pass through this app's server, which keeps nothing).</p>
      ${Object.keys(KEYS).map((k) => keyFields(k)).join("")}
      <h3>Audio file</h3>
      <button class="btn" id="set-file">Transcribe an audio file…</button>

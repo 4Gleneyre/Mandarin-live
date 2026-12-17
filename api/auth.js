@@ -8,13 +8,14 @@ import {
   hashPassword,
   json,
   sameOrigin,
+  serverKeyFlags,
   sql,
   verifyPassword,
 } from "./_lib.js";
 
 export async function GET(request) {
   const user = await currentUser(request);
-  return json({ user, signupNeedsCode: Boolean(process.env.SIGNUP_CODE) });
+  return json({ user, signupNeedsCode: Boolean(process.env.SIGNUP_CODE), serverKeys: user ? serverKeyFlags() : {} });
 }
 
 export async function POST(request) {
@@ -42,7 +43,7 @@ export async function POST(request) {
     if (taken.length) return json({ error: "That username is taken." }, 409);
     const rows = await sql`INSERT INTO users (username, pw_hash) VALUES (${username}, ${await hashPassword(password)}) RETURNING id`;
     const cookie = await createSession(Number(rows[0].id));
-    return json({ user: { id: Number(rows[0].id), username } }, 201, { "set-cookie": cookie });
+    return json({ user: { id: Number(rows[0].id), username }, serverKeys: serverKeyFlags() }, 201, { "set-cookie": cookie });
   }
 
   if (action === "login") {
@@ -53,7 +54,7 @@ export async function POST(request) {
       return json({ error: "Wrong username or password." }, 401);
     }
     const cookie = await createSession(Number(rows[0].id));
-    return json({ user: { id: Number(rows[0].id), username: rows[0].username } }, 200, { "set-cookie": cookie });
+    return json({ user: { id: Number(rows[0].id), username: rows[0].username }, serverKeys: serverKeyFlags() }, 200, { "set-cookie": cookie });
   }
 
   return json({ error: "Unknown action." }, 400);

@@ -41,7 +41,18 @@ function closeReason(event) {
  * A one-use, short-lived token for the Live socket, so the API key itself never goes in a URL.
  * Falls back to the key when a token can't be made.
  */
-async function liveUrl(key) {
+async function liveUrl(key, model) {
+  if (!key) {
+    // The app's shared key: the server makes the token.
+    const response = await fetch("/api/gemini-token", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ model }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.token) throw new Error(data.error || `Couldn't start Gemini (${response.status}).`);
+    return `${LIVE_URL}Constrained?access_token=${encodeURIComponent(data.token)}`;
+  }
   try {
     const now = Date.now();
     const response = await fetch(`${GOOGLE}/v1beta/auth_tokens`, {
@@ -66,6 +77,7 @@ async function liveUrl(key) {
 
 /** A Live API socket that reconnects when Google drains it, used by both Gemini engines. */
 function liveSocket({ key, setup, onMessage, sink }) {
+  const model = setup.model.replace(/^models\//, "");
   let ws = null;
   let ready = false;
   let stopping = false;
@@ -73,7 +85,7 @@ function liveSocket({ key, setup, onMessage, sink }) {
   const queue = [];
 
   const connect = async () => {
-    const url = await liveUrl(key);
+    const url = await liveUrl(key, model);
     return new Promise((resolve, reject) => {
       ready = false;
       ws = new WebSocket(url);
@@ -319,7 +331,7 @@ export function proxyEngine({ transcriber, key, extras, sink, translate }) {
     async transcribe(audio) {
       const response = await fetch("/api/stt", {
         method: "POST",
-        headers: { "content-type": "application/json", "x-provider-key": key },
+        headers: { "content-type": "application/json", ...(key ? { "x-provider-key": key } : {}) },
         body: JSON.stringify({
           provider: transcriber.provider,
           model: transcriber.model,
@@ -336,6 +348,7 @@ export function proxyEngine({ transcriber, key, extras, sink, translate }) {
 }
 
 export function openRouterEngine({ key, model, sink, translate }) {
+  if (!key) return proxyEngine({ transcriber: { provider: "openrouter", model, name: "OpenRouter" }, key: "", extras: {}, sink, translate });
   return chunkedEngine({
     sink,
     translate,
@@ -379,7 +392,6 @@ async function openRouterChat(key, body) {
 
 /** Translates one Mandarin transcript to English, with the previous lines as context. */
 export async function translateText({ engine, model, key, zh, context }) {
-  if (!key) throw new Error(`Add your ${engine === "google" ? "Google" : "OpenRouter"} key in settings to translate.`);
   const prompt = context.length
     ? `Earlier lines (context only):\n${context.join("\n")}\n\nTranslate this line:\n${zh}`
     : zh;
@@ -398,6 +410,16 @@ async function withRetry(run) {
 }
 
 async function translateOnce({ engine, model, key, prompt }) {
+  if (!key) {
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ engine, model, prompt, system: TRANSLATE_PROMPT }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Translation failed (${response.status}).`);
+    return data.text ?? "";
+  }
   if (engine === "openrouter") {
     const text = await openRouterChat(key, {
       model,
