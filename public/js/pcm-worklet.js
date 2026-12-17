@@ -1,11 +1,13 @@
-// Turns whatever rate the audio context runs at into 16 kHz mono Int16 frames of 100 ms,
+// Turns whatever rate the audio context runs at into 16 kHz (or targetRate) mono Int16 frames of 100 ms,
 // each posted with its loudness (RMS, 0..1).
 class PcmCapture extends AudioWorkletProcessor {
-  constructor() {
+  constructor(options) {
     super();
-    this.ratio = sampleRate / 16000;
+    const target = options?.processorOptions?.targetRate || 16000;
+    this.ratio = sampleRate / target;
+    this.size = Math.round(target / 10);
     this.pos = 0; // fractional read position into the incoming stream
-    this.frame = new Int16Array(1600);
+    this.frame = new Int16Array(this.size);
     this.filled = 0;
     this.sumSq = 0;
     this.prev = 0;
@@ -34,7 +36,7 @@ class PcmCapture extends AudioWorkletProcessor {
       if (this.filled === this.frame.length) {
         const rms = Math.sqrt(this.sumSq / this.frame.length);
         this.port.postMessage({ pcm: this.frame.buffer, rms }, [this.frame.buffer]);
-        this.frame = new Int16Array(1600);
+        this.frame = new Int16Array(this.size);
         this.filled = 0;
         this.sumSq = 0;
       }

@@ -27,6 +27,17 @@ const viaAllModels = (id, name, vendor, model, extra = {}) => ({
   ...extra,
 });
 
+const streamViaAllModels = (id, name, vendor, model, extra = {}) => ({
+  id,
+  name,
+  vendor,
+  kind: "relay-stream",
+  model,
+  key: "allmodels",
+  note: "Live stream.",
+  ...extra,
+});
+
 export const TRANSCRIBERS = [
   {
     id: "gemini-live-1",
@@ -37,12 +48,12 @@ export const TRANSCRIBERS = [
     key: "google",
     note: "Live stream. Hears Mandarin and speaks English in one model, so it translates too.",
   },
-  viaAllModels("am-scribe-v3", "ElevenLabs Scribe v3", "ElevenLabs via AllModels", "elevenlabs/scribe-v3", { wer: 1.87 }),
-  viaAllModels("am-grok-stt", "Grok STT", "xAI via AllModels", "xai/grok-stt", { wer: 2.23, note: "Fastest in tests." }),
-  viaAllModels("am-gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "Google via AllModels", "gemini/gemini-3-5-transcribe"),
-  viaAllModels("am-gpt-transcribe", "OpenAI GPT Transcribe", "OpenAI via AllModels", "openai/gpt-transcribe"),
-  viaAllModels("am-qwen3-asr", "Qwen3 ASR Flash", "Alibaba Qwen via AllModels", "qwen/qwen3-asr-flash"),
-  viaAllModels("am-soniox-v6", "Soniox v6", "Soniox via AllModels", "soniox/stt-async-v6"),
+  streamViaAllModels("am-scribe-v3-live", "ElevenLabs Scribe v3 Live", "ElevenLabs via AllModels", "elevenlabs/scribe-v3-live", { wer: 1.87 }),
+  streamViaAllModels("am-soniox-rt-v6", "Soniox v6 Realtime", "Soniox via AllModels", "soniox/stt-rt-v6"),
+  streamViaAllModels("am-qwen3-asr-rt", "Qwen3 ASR Flash Realtime", "Alibaba Qwen via AllModels", "qwen/qwen3-asr-flash-realtime"),
+  streamViaAllModels("am-grok-stt", "Grok STT", "xAI via AllModels", "xai/grok-stt", { wer: 2.23 }),
+  streamViaAllModels("am-gpt-live-transcribe", "OpenAI GPT Live Transcribe", "OpenAI via AllModels", "openai/gpt-live-transcribe"),
+  viaAllModels("am-gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "Google via AllModels", "gemini/gemini-3-5-transcribe", { note: "After each pause." }),
   {
     id: "gemini-transcribe-live-1",
     name: "Gemini Transcribe 1 (Live)",

@@ -1,6 +1,6 @@
 // Mandarin Live: the live screen, recording, and wiring of sheets and history.
 import { primeAudio, startCapture } from "./audio.js";
-import { geminiLiveEngine, geminiTranscribeEngine, openRouterEngine, proxyEngine, translateText } from "./engines.js";
+import { geminiLiveEngine, geminiTranscribeEngine, openRouterEngine, proxyEngine, relayStreamEngine, translateText } from "./engines.js";
 import { byId, TRANSLATORS } from "./models.js";
 import { loadSettings, saveSettings } from "./settings.js";
 import { openStore, saveSession, sync } from "./store.js";
@@ -190,6 +190,7 @@ function buildEngine(session) {
   if (t.kind === "gemini-live") return geminiLiveEngine({ key, model: t.model, speak: s.speak, sink });
   if (t.kind === "gemini-transcribe") return geminiTranscribeEngine({ key, model: t.model, sink, translate });
   if (t.kind === "openrouter") return openRouterEngine({ key, model: s.openrouterSttModel, sink, translate });
+  if (t.kind === "relay-stream") return relayStreamEngine({ model: t.model, sink, translate });
   return proxyEngine({ transcriber: t, key, extras: s.extras, sink, translate });
 }
 
@@ -211,6 +212,7 @@ export async function startListening(file) {
     capture = await startCapture({
       file,
       ctx: audioCtx,
+      rate: engine.sampleRate || 16000,
       onFrame(frame, rms) {
         engine?.push(frame, rms);
         level.style.transform = `scale(${1 + Math.min(0.35, rms * 6)})`;

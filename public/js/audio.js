@@ -15,10 +15,15 @@ export function primeAudio() {
   return ctx;
 }
 
-export async function startCapture({ onFrame, file, ctx = primeAudio() }) {
+export async function startCapture({ onFrame, file, ctx = primeAudio(), rate = 16000 }) {
   if (ctx.state === "suspended") await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 1500))]);
   await ctx.audioWorklet.addModule(new URL("./pcm-worklet.js", import.meta.url));
-  const node = new AudioWorkletNode(ctx, "pcm-capture", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
+  const node = new AudioWorkletNode(ctx, "pcm-capture", {
+    numberOfInputs: 1,
+    numberOfOutputs: 1,
+    channelCount: 1,
+    processorOptions: { targetRate: rate },
+  });
   node.port.onmessage = (e) => onFrame(new Int16Array(e.data.pcm), e.data.rms);
   // The worklet must be pulled by the graph; route it to a silent output.
   const mute = ctx.createGain();
