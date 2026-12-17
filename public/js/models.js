@@ -39,6 +39,7 @@ const streamViaAllModels = (id, name, vendor, model, extra = {}) => ({
 });
 
 export const TRANSCRIBERS = [
+  streamViaAllModels("am-scribe-v3-live", "ElevenLabs Scribe v3 Live", "ElevenLabs via AllModels", "elevenlabs/scribe-v3-live", { wer: 1.87, note: "Live stream. Most accurate in our Mandarin test (0.9% CER)." }),
   {
     id: "gemini-transcribe-live-1",
     name: "Gemini Transcribe 1 (Live)",
@@ -58,10 +59,8 @@ export const TRANSCRIBERS = [
     key: "google",
     note: "Translates on its own, but text appears only after each pause.",
   },
-  streamViaAllModels("am-scribe-v3-live", "ElevenLabs Scribe v3 Live", "ElevenLabs via AllModels", "elevenlabs/scribe-v3-live", { wer: 1.87 }),
   streamViaAllModels("am-soniox-rt-v6", "Soniox v6 Realtime", "Soniox via AllModels", "soniox/stt-rt-v6"),
   streamViaAllModels("am-qwen3-asr-rt", "Qwen3 ASR Flash Realtime", "Alibaba Qwen via AllModels", "qwen/qwen3-asr-flash-realtime"),
-  streamViaAllModels("am-grok-stt", "Grok STT", "xAI via AllModels", "xai/grok-stt", { wer: 2.23 }),
   streamViaAllModels("am-gpt-live-transcribe", "OpenAI GPT Live Transcribe", "OpenAI via AllModels", "openai/gpt-live-transcribe"),
   viaAllModels("am-gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "Google via AllModels", "gemini/gemini-3-5-transcribe", { note: "After each pause." }),
   {

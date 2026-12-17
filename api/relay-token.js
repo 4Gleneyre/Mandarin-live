@@ -6,7 +6,6 @@ import { currentUser, json, sameOrigin } from "./_lib.js";
 // Streaming models the relay may open, and the audio each takes.
 const STREAMING = {
   "elevenlabs/scribe-v3-live": "pcm_16000",
-  "xai/grok-stt": "pcm_16000",
   "qwen/qwen3-asr-flash-realtime": "pcm_16000",
   "soniox/stt-rt-v6": "pcm_16000",
   "openai/gpt-live-transcribe": "pcm_24000",
