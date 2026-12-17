@@ -107,7 +107,7 @@ export function openSettings() {
      <div class="row"><span>Side by side on wide screens</span><input type="checkbox" id="set-side" ${s.sideBySide ? "checked" : ""} /></div>
      <div class="row"><span>Speak the English aloud (Gemini Live 1)</span><input type="checkbox" id="set-speak" ${s.speak ? "checked" : ""} /></div>
      <h3>API keys</h3>
-     <p class="muted" style="font-size:13px;margin-top:0">Gemini and OpenRouter work without a key here: the app uses its own. Keys you add are saved only in this browser and sent only to that provider (some pass through this app's server, which keeps nothing).</p>
+     <p class="muted" style="font-size:13px;margin-top:0">Gemini, OpenRouter, and the AllModels models work without a key here: the app uses its own. Keys you add are saved only in this browser and sent only to that provider (some pass through this app's server, which keeps nothing).</p>
      ${Object.keys(KEYS).map((k) => keyFields(k)).join("")}
      <h3>Audio file</h3>
      <button class="btn" id="set-file">Transcribe an audio file…</button>

@@ -20,6 +20,23 @@ async function readError(response) {
 }
 
 const PROVIDERS = {
+  // AllModels: one key for Scribe, GPT Transcribe, Grok, Qwen, Soniox, and Gemini transcription.
+  async allmodels({ key, model, bytes }) {
+    if (!/^[\w.-]+\/[\w.-]+$/.test(model)) return { status: 400, error: "Bad model name." };
+    const form = new FormData();
+    form.append("file", wavFile(bytes), "clip.wav");
+    form.append("model", model);
+    form.append("language", "zh");
+    form.append("response_format", "json");
+    const r = await fetch("https://api.allmodels.io/oai/audio/transcriptions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}` },
+      body: form,
+    });
+    if (!r.ok) return { status: r.status, error: await readError(r) };
+    return { text: (await r.json()).text ?? "" };
+  },
+
   // Any audio-capable OpenRouter model; the only provider that can use the app's shared key.
   async openrouter({ key, model, bytes }) {
     if (!/^[\w./:-]{2,100}$/.test(model)) return { status: 400, error: "Bad model name." };
@@ -167,7 +184,7 @@ export async function POST(request) {
   const run = body && PROVIDERS[body.provider];
   if (!run) return json({ error: "Unknown provider." }, 400);
   let key = request.headers.get("x-provider-key")?.trim();
-  if (!key && body.provider === "openrouter" && SERVER_KEYS.openrouter) key = SERVER_KEYS.openrouter;
+  if (!key && SERVER_KEYS[body.provider]) key = SERVER_KEYS[body.provider]; // the app's shared key
   if (!key) return json({ error: "Add this provider's API key in settings." }, 400);
   const bytes = Buffer.from(String(body.audio ?? ""), "base64");
   if (bytes.length < 1000) return json({ text: "" });

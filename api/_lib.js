@@ -109,5 +109,10 @@ export function sameOrigin(request) {
 export const SERVER_KEYS = {
   google: process.env.GEMINI_API_KEY || "",
   openrouter: process.env.OPENROUTER_API_KEY || "",
+  allmodels: process.env.ALLMODELS_API_KEY || "",
 };
-export const serverKeyFlags = () => ({ google: Boolean(SERVER_KEYS.google), openrouter: Boolean(SERVER_KEYS.openrouter) });
+export const serverKeyFlags = () => ({
+  google: Boolean(SERVER_KEYS.google),
+  openrouter: Boolean(SERVER_KEYS.openrouter),
+  allmodels: Boolean(SERVER_KEYS.allmodels),
+});
