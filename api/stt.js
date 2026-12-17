@@ -1,7 +1,7 @@
 // Transcription proxy for providers whose APIs browsers can't call directly.
 // POST {provider, model, audio: base64 WAV (16 kHz mono), endpoint?, workspace?}
 // with the user's own provider key in the x-provider-key header. Nothing is stored.
-import { currentUser, json, rateLimit, sameOrigin, SERVER_KEYS } from "./_lib.js";
+import { currentUser, json, sameOrigin, SERVER_KEYS } from "./_lib.js";
 
 const MAX_AUDIO_BYTES = 3_000_000; // ~90 s of 16 kHz mono WAV
 
@@ -167,11 +167,7 @@ export async function POST(request) {
   const run = body && PROVIDERS[body.provider];
   if (!run) return json({ error: "Unknown provider." }, 400);
   let key = request.headers.get("x-provider-key")?.trim();
-  if (!key && body.provider === "openrouter" && SERVER_KEYS.openrouter) {
-    const limited = await rateLimit(user.id, "stt");
-    if (limited) return limited;
-    key = SERVER_KEYS.openrouter;
-  }
+  if (!key && body.provider === "openrouter" && SERVER_KEYS.openrouter) key = SERVER_KEYS.openrouter;
   if (!key) return json({ error: "Add this provider's API key in settings." }, 400);
   const bytes = Buffer.from(String(body.audio ?? ""), "base64");
   if (bytes.length < 1000) return json({ text: "" });

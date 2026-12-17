@@ -1,6 +1,6 @@
 // POST: a one-use, short-lived Gemini Live token made with the app's shared Google key,
-// so the key itself never reaches the browser. Signed-in users only, rate limited.
-import { currentUser, json, rateLimit, sameOrigin, SERVER_KEYS } from "./_lib.js";
+// so the key itself never reaches the browser. Signed-in users only.
+import { currentUser, json, sameOrigin, SERVER_KEYS } from "./_lib.js";
 
 const MODELS = new Set(["gemini-live-1", "gemini-transcribe-live-1"]);
 
@@ -11,8 +11,6 @@ export async function POST(request) {
   if (!SERVER_KEYS.google) return json({ error: "No shared Google key is set up. Add your own in settings." }, 503);
   const body = await request.json().catch(() => ({}));
   if (!MODELS.has(body.model)) return json({ error: "Unknown Live model." }, 400);
-  const limited = await rateLimit(user.id, "live");
-  if (limited) return limited;
   const now = Date.now();
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/auth_tokens", {
     method: "POST",

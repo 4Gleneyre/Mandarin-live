@@ -33,13 +33,6 @@ export function ensureSchema() {
       deleted BOOLEAN NOT NULL DEFAULT false,
       PRIMARY KEY (user_id, id)
     )`;
-    await sql`CREATE TABLE IF NOT EXISTS rate_limits (
-      user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      bucket TEXT NOT NULL,
-      window_start TIMESTAMPTZ NOT NULL,
-      count INTEGER NOT NULL DEFAULT 0,
-      PRIMARY KEY (user_id, bucket)
-    )`;
   })().catch((error) => {
     schemaReady = undefined;
     throw error;
@@ -118,28 +111,3 @@ export const SERVER_KEYS = {
   openrouter: process.env.OPENROUTER_API_KEY || "",
 };
 export const serverKeyFlags = () => ({ google: Boolean(SERVER_KEYS.google), openrouter: Boolean(SERVER_KEYS.openrouter) });
-
-/** Per-user limits on the shared keys, per fixed window. */
-export const LIMITS = {
-  live: { max: 40, windowSec: 3600 }, // Gemini Live connections per hour
-  stt: { max: 90, windowSec: 60 }, // transcription clips per minute
-  translate: { max: 120, windowSec: 60 }, // translations per minute
-  daily: { max: 3000, windowSec: 86400 }, // all shared-key calls per day
-};
-
-/** Counts one use; answers a 429 Response when over the limit, else null. */
-export async function rateLimit(userId, bucket) {
-  const checks = [bucket, "daily"];
-  for (const name of checks) {
-    const { max, windowSec } = LIMITS[name];
-    const rows = await sql`INSERT INTO rate_limits (user_id, bucket, window_start, count)
-      VALUES (${userId}, ${name}, now(), 1)
-      ON CONFLICT (user_id, bucket) DO UPDATE SET
-        count = CASE WHEN rate_limits.window_start < now() - make_interval(secs => ${windowSec}) THEN 1 ELSE rate_limits.count + 1 END,
-        window_start = CASE WHEN rate_limits.window_start < now() - make_interval(secs => ${windowSec}) THEN now() ELSE rate_limits.window_start END
-      RETURNING count`;
-    if (rows[0].count > max)
-      return json({ error: `Slow down: you've hit the ${name === "daily" ? "daily" : "per-" + (windowSec >= 3600 ? "hour" : "minute")} limit for the shared keys. Try again soon.` }, 429);
-  }
-  return null;
-}

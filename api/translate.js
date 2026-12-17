@@ -1,5 +1,5 @@
 // POST {engine: "openrouter" | "google", model, prompt, system}: one translation with the app's shared key.
-import { currentUser, json, rateLimit, sameOrigin, SERVER_KEYS } from "./_lib.js";
+import { currentUser, json, sameOrigin, SERVER_KEYS } from "./_lib.js";
 
 const MODEL_RE = /^[\w./:-]{2,100}$/;
 
@@ -16,8 +16,6 @@ export async function POST(request) {
   const prompt = String(body.prompt ?? "").slice(0, 6000);
   const system = String(body.system ?? "").slice(0, 2000);
   if (!prompt) return json({ text: "" });
-  const limited = await rateLimit(user.id, "translate");
-  if (limited) return limited;
 
   if (engine === "openrouter") {
     const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
