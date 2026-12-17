@@ -14,3 +14,5 @@ Static files in `public/`, Vercel functions in `api/`. Needs `DATABASE_URL` (Neo
 ```
 vercel dev
 ```
+
+Pushes to `main` deploy to production on Vercel (https://mandarin-live.vercel.app).
