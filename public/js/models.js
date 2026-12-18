@@ -4,11 +4,14 @@
 export const KEYS = {
   google: { label: "Google Gemini API key", help: "aistudio.google.com/apikey", placeholder: "AIza…" },
   openrouter: { label: "OpenRouter API key", help: "openrouter.ai/keys", placeholder: "sk-or-…" },
+  azure: { label: "Azure Speech key", help: "Azure portal › Speech / Foundry resource › Keys and Endpoint", placeholder: "" },
   allmodels: { label: "AllModels API key", help: "dash.allmodels.io/api-keys", placeholder: "sk_live_…" },
 };
 
 /** Extra settings some providers need beside their key. */
-export const EXTRAS = {};
+export const EXTRAS = {
+  azureEndpoint: { label: "Azure Speech resource name or endpoint", placeholder: "https://my-speech.cognitiveservices.azure.com", forKey: "azure" },
+};
 
 const viaAllModels = (id, name, vendor, model, extra = {}) => ({
   id,
@@ -57,6 +60,17 @@ export const TRANSCRIBERS = [
   streamViaAllModels("am-qwen3-asr-rt", "Qwen3 ASR Flash Realtime", "Alibaba Qwen via AllModels", "qwen/qwen3-asr-flash-realtime"),
   streamViaAllModels("am-gpt-live-transcribe", "OpenAI GPT Live Transcribe", "OpenAI via AllModels", "openai/gpt-live-transcribe"),
   viaAllModels("am-gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "Google via AllModels", "gemini/gemini-3-5-transcribe", { note: "After each pause." }),
+  {
+    id: "mai-transcribe-2.5",
+    name: "Microsoft MAI-Transcribe-2.5",
+    vendor: "Microsoft Azure",
+    kind: "proxy",
+    provider: "azure-mai",
+    model: "MAI-Transcribe-2.5",
+    key: "azure",
+    extra: "azureEndpoint",
+    note: "Transcribes after each pause.",
+  },
 ];
 
 export const byId = (id) => TRANSCRIBERS.find((t) => t.id === id) ?? TRANSCRIBERS[0];

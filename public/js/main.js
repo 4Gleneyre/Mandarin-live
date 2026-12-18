@@ -182,9 +182,12 @@ function buildEngine(session) {
   const s = state.settings;
   const t = byId(s.transcriber);
   // The person's own key if they entered one, else the app's shared key through the server ("").
-  const key = s.keys[t.key] || "";
-  if (!key && !state.serverKeys[t.key]) throw new Error(`Add your ${t.vendor} key to use ${t.name}.`);
-  if (t.extra === "azureEndpoint" && !s.extras.azureEndpoint) throw new Error("Add your Azure resource name for MAI-Transcribe.");
+  const hasOwnKey = Boolean(s.keys[t.key] && (!t.extra || s.extras[t.extra]));
+  if (!hasOwnKey && !state.serverKeys[t.key]) {
+    if (s.keys[t.key] && t.extra === "azureEndpoint") throw new Error("Add your Azure resource name for MAI-Transcribe.");
+    throw new Error(`Add your ${t.vendor} key to use ${t.name}.`);
+  }
+  const key = hasOwnKey ? s.keys[t.key] : "";
   const sink = makeSink(session, t.name);
   const translate = (id) => translateSegment(session, sink, id);
   if (t.kind === "gemini-live") return geminiLiveEngine({ key, model: t.model, speak: s.speak, sink });

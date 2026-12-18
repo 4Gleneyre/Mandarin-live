@@ -1,7 +1,7 @@
 // Transcription proxy for providers whose APIs browsers can't call directly.
 // POST {provider, model, audio: base64 WAV (16 kHz mono), endpoint?, workspace?}
 // with the user's own provider key in the x-provider-key header. Nothing is stored.
-import { currentUser, json, sameOrigin, SERVER_KEYS } from "./_lib.js";
+import { currentUser, json, sameOrigin, SERVER_KEYS, SHARED_AZURE_SPEECH } from "./_lib.js";
 
 const MAX_AUDIO_BYTES = 3_000_000; // ~90 s of 16 kHz mono WAV
 
@@ -82,10 +82,10 @@ const PROVIDERS = {
     return { text: (await r.json()).text ?? "" };
   },
 
-  async "azure-mai"({ key, model, bytes, endpoint }) {
+  async "azure-mai"({ key, bytes, endpoint }) {
     const raw = String(endpoint || "").trim().replace(/\/+$/, "");
     let base;
-    if (/^[a-z0-9-]{2,64}$/i.test(raw)) base = `https://${raw}.cognitive.microsoft.com`;
+    if (/^[a-z0-9-]{2,64}$/i.test(raw)) base = `https://${raw}.cognitiveservices.azure.com`;
     else if (/^https:\/\/[a-z0-9-]+\.(cognitive\.microsoft\.com|services\.ai\.azure\.com|cognitiveservices\.azure\.com)$/i.test(raw))
       base = raw;
     else return { status: 400, error: "Set your Azure Speech resource name (or its https endpoint) in settings." };
@@ -93,7 +93,7 @@ const PROVIDERS = {
     form.append("audio", wavFile(bytes), "clip.wav");
     form.append(
       "definition",
-      JSON.stringify({ locales: ["zh"], enhancedMode: { enabled: true, model: model || "MAI-Transcribe-2.5" } }),
+      JSON.stringify({ enhancedMode: { enabled: true, model: "MAI-Transcribe-2.5" } }),
     );
     const r = await fetch(`${base}/speechtotext/transcriptions:transcribe?api-version=2025-10-15`, {
       method: "POST",
@@ -184,14 +184,20 @@ export async function POST(request) {
   const run = body && PROVIDERS[body.provider];
   if (!run) return json({ error: "Unknown provider." }, 400);
   let key = request.headers.get("x-provider-key")?.trim();
-  if (!key && SERVER_KEYS[body.provider]) key = SERVER_KEYS[body.provider]; // the app's shared key
+  let endpoint = body.endpoint;
+  if (!key && body.provider === "azure-mai") {
+    endpoint = SHARED_AZURE_SPEECH.resource;
+    if (/^[a-z0-9-]{2,64}$/i.test(endpoint)) key = SHARED_AZURE_SPEECH.key;
+  } else if (!key) {
+    key = SERVER_KEYS[body.provider];
+  }
   if (!key) return json({ error: "Add this provider's API key in settings." }, 400);
   const bytes = Buffer.from(String(body.audio ?? ""), "base64");
   if (bytes.length < 1000) return json({ text: "" });
   if (bytes.length > MAX_AUDIO_BYTES) return json({ error: "Audio clip too long." }, 413);
   try {
     const started = Date.now();
-    const result = await run({ key, model: String(body.model ?? ""), bytes, endpoint: body.endpoint, workspace: body.workspace });
+    const result = await run({ key, model: String(body.model ?? ""), bytes, endpoint, workspace: body.workspace });
     if (result.error) return json({ error: `${body.provider}: ${result.error}` }, result.status >= 400 ? result.status : 502);
     return json({ text: String(result.text ?? "").trim(), ms: Date.now() - started });
   } catch (error) {
