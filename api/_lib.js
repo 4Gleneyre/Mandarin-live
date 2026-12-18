@@ -111,7 +111,13 @@ export const SERVER_KEYS = {
   openrouter: process.env.OPENROUTER_API_KEY || "",
   allmodels: process.env.ALLMODELS_API_KEY || "",
 };
+export const SHARED_AZURE_SPEECH = {
+  key: process.env.AZURE_SPEECH_KEY?.trim() || "",
+  resource: process.env.AZURE_SPEECH_RESOURCE?.trim() || "",
+};
+
 export const serverKeyFlags = () => ({
+  azure: Boolean(SHARED_AZURE_SPEECH.key && /^[a-z0-9-]{2,64}$/i.test(SHARED_AZURE_SPEECH.resource)),
   google: Boolean(SERVER_KEYS.google),
   openrouter: Boolean(SERVER_KEYS.openrouter),
   allmodels: Boolean(SERVER_KEYS.allmodels),
