@@ -4,6 +4,6 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "https://mandarin-live.vercel.app,http://localhost:3000"
+ALLOWED_ORIGINS = "https://mandarin-live.vercel.app,http://localhost:3000,https://mandarin-live-git-add-mai-streaming-4gleneyres-projects.vercel.app"
 
-# Secrets (set with `wrangler secret put`): ALLMODELS_API_KEY, RELAY_SECRET
+# Secrets (set with `wrangler secret put`): ALLMODELS_API_KEY, RELAY_SECRET, AZURE_SPEECH_KEY, AZURE_SPEECH_RESOURCE

@@ -3,6 +3,8 @@
 // so this Worker holds the AllModels key and pipes audio and transcripts between the two.
 // Only holders of a short-lived token signed by the app (for signed-in users) get through.
 
+import { openAzureStream } from "./azure.js";
+
 const enc = new TextEncoder();
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const fromB64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -47,6 +49,10 @@ export default {
 
     const claims = await verify(url.searchParams.get("token"), env.RELAY_SECRET);
     if (!claims) return new Response("Sign in to Mandarin Live first", { status: 401 });
+
+    if (claims.m === "azure/mai-transcribe-2-streaming" && claims.f === "pcm_16000") {
+      return openAzureStream(env);
+    }
 
     const query = new URLSearchParams({ model: claims.m, audio_format: claims.f, language: "zh" });
     const upstreamResponse = await fetch(`https://api.allmodels.io/v1/stt?${query}`, {

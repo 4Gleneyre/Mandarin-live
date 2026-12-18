@@ -26,6 +26,7 @@ const hasKey = (t) => ownKey(t) || sharedKey(t);
 
 function keyFields(keyName, { inline } = {}) {
   const k = KEYS[keyName];
+  if (!k) return "";
   const extra = Object.entries(EXTRAS).find(([, e]) => e.forKey === keyName);
   return `<label class="field"><span>${esc(k.label)}</span>
       <input type="password" autocomplete="off" spellcheck="false" data-key="${keyName}" value="${esc(state.settings.keys[keyName] ?? "")}" placeholder="${esc(k.placeholder)}" />
@@ -61,7 +62,7 @@ export function openModels(expand) {
       return `<button class="opt ${t.id === current ? "selected" : ""}" data-id="${t.id}">
           <span class="o-name">${esc(t.name)}</span>
           <span class="o-sub">${esc(t.vendor)}${t.wer ? ` · ${t.wer}% WER` : ""}${t.note ? ` · ${esc(t.note)}` : ""}</span>
-          <span class="o-badge ${ok ? "ok" : ""}">${ownKey(t) ? "✓ Your key" : sharedKey(t) ? "✓ Ready" : "Needs key"}</span>
+          <span class="o-badge ${ok ? "ok" : ""}">${ownKey(t) ? "✓ Your key" : sharedKey(t) ? "✓ Ready" : t.sharedOnly ? "Unavailable" : "Needs key"}</span>
         </button>${open === t.id && !ok ? `<div class="key-inline" data-for="${t.id}">${keyFields(t.key, { inline: true })}</div>` : ""}`;
     }).join("") +
     `<p class="muted" style="font-size:12px">Gemini Live 1 translates on its own. Every other model's transcript is translated by ${esc(TRANSLATORS[state.settings.translator].name)} (change in Settings).</p>`;
@@ -70,7 +71,7 @@ export function openModels(expand) {
   sheet.querySelectorAll(".opt").forEach((btn) => {
     btn.onclick = async () => {
       const t = byId(btn.dataset.id);
-      if (!hasKey(t)) return openModels(t.id);
+      if (!hasKey(t)) return t.sharedOnly ? toast("Azure streaming is unavailable.") : openModels(t.id);
       closeSheets();
       await switchTranscriber(t.id);
       toast(`Using ${t.name}`);

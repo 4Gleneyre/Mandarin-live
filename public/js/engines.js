@@ -465,6 +465,12 @@ export function relayStreamEngine({ model, sink, translate }) {
   let said = ""; // every final this session, without spaces
   let retries = 0;
   const sampleRate = model.startsWith("openai/") ? 24000 : 16000;
+  const azure = model === "azure/mai-transcribe-2-streaming";
+  const azureSegments = new Map();
+  const dropAzurePartials = () => {
+    for (const id of azureSegments.values()) sink.update(id, { drop: true });
+    azureSegments.clear();
+  };
   const squash = (t) => t.replace(/\s+/g, "");
 
   // Some providers' partials repeat what's already final (for the segment or the whole session):
@@ -496,6 +502,24 @@ export function relayStreamEngine({ model, sink, translate }) {
   };
 
   const onEvent = (m) => {
+    if (azure && (m.type === "stt.transcript.partial" || m.type === "stt.transcript.final")) {
+      let id = azureSegments.get(m.itemId);
+      const text = m.text?.trim();
+      if (!id && text) {
+        id = sink.begin({});
+        azureSegments.set(m.itemId, id);
+      }
+      if (m.type === "stt.transcript.partial") {
+        if (id) sink.update(id, { zhPartial: text || "" });
+      } else {
+        azureSegments.delete(m.itemId);
+        if (id && text) {
+          sink.update(id, { zh: text, zhPartial: "" });
+          translate(id);
+        } else if (id) sink.update(id, { drop: true });
+      }
+      return;
+    }
     if (m.type === "stt.transcript.partial") {
       const text = unseen(m.text ?? "").trim();
       if (!text) return;
@@ -519,6 +543,7 @@ export function relayStreamEngine({ model, sink, translate }) {
   };
 
   const connect = async () => {
+    if (stopping) return;
     const response = await fetch("/api/relay-token", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -526,25 +551,36 @@ export function relayStreamEngine({ model, sink, translate }) {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.url) throw new Error(data.error || `Couldn't start streaming (${response.status}).`);
+    if (stopping) return;
     await new Promise((resolve, reject) => {
       ws = new WebSocket(data.url);
       ws.binaryType = "arraybuffer";
       const timer = setTimeout(() => reject(new Error("The streaming relay didn't answer in 10 s.")), 10000);
-      ws.onopen = () => {
+      let ready = false;
+      const setReady = () => {
         clearTimeout(timer);
+        ready = true;
         retries = 0;
         resolve();
       };
+      if (!azure) ws.onopen = setReady;
       ws.onmessage = (event) => {
         if (typeof event.data !== "string") return;
         try {
-          onEvent(JSON.parse(event.data));
+          const message = JSON.parse(event.data);
+          if (azure && message.type === "stt.session.ready") setReady();
+          else onEvent(message);
         } catch {}
       };
       ws.onclose = (event) => {
         clearTimeout(timer);
         if (stopping) return;
         closeSegment();
+        dropAzurePartials();
+        if (azure && !ready) {
+          reject(new Error(event.reason || "Couldn't start Azure streaming."));
+          return;
+        }
         if (event.code === 4401 || event.code === 4403 || event.code === 4402 || retries >= 3) {
           const why = event.code === 4402 ? "The AllModels balance ran out." : event.reason || `code ${event.code}`;
           sink.error(`Streaming stopped: ${why}`);
@@ -566,21 +602,24 @@ export function relayStreamEngine({ model, sink, translate }) {
       if (ws?.readyState === WebSocket.OPEN) ws.send(frame.buffer.slice(frame.byteOffset, frame.byteOffset + frame.byteLength));
     },
     async stop() {
+      stopping = true;
       if (ws?.readyState === WebSocket.OPEN) {
-        const silence = new Int16Array(sampleRate / 10);
-        for (let i = 0; i < 8; i++) ws.send(silence.buffer.slice(0));
-        ws.send(JSON.stringify({ type: "stt.session.close" }));
+        if (!azure) {
+          const silence = new Int16Array(sampleRate / 10);
+          for (let i = 0; i < 8; i++) ws.send(silence.buffer.slice(0));
+        }
         // The relay keeps the stream open until the last final arrives, then closes.
         await new Promise((resolve) => {
           const t = setTimeout(resolve, 6000);
-          ws.addEventListener("close", () => (clearTimeout(t), resolve()));
+          ws.addEventListener("close", () => (clearTimeout(t), resolve()), { once: true });
+          ws.send(JSON.stringify({ type: "stt.session.close" }));
         });
       }
-      stopping = true;
       try {
         ws?.close(1000);
       } catch {}
       closeSegment();
+      dropAzurePartials();
     },
   };
 }

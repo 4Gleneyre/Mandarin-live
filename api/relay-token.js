@@ -9,6 +9,7 @@ const STREAMING = {
   "qwen/qwen3-asr-flash-realtime": "pcm_16000",
   "soniox/stt-rt-v6": "pcm_16000",
   "openai/gpt-live-transcribe": "pcm_24000",
+  "azure/mai-transcribe-2-streaming": "pcm_16000",
 };
 
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
@@ -21,8 +22,11 @@ export async function POST(request) {
   const relay = process.env.RELAY_URL;
   if (!secret || !relay) return json({ error: "Streaming isn't set up on this server." }, 503);
   const body = await request.json().catch(() => ({}));
-  const format = STREAMING[body.model];
+  const format = Object.hasOwn(STREAMING, body?.model) ? STREAMING[body.model] : null;
   if (!format) return json({ error: "That model doesn't stream." }, 400);
+  if (body.model === "azure/mai-transcribe-2-streaming" && process.env.AZURE_STREAMING_ENABLED !== "true") {
+    return json({ error: "Azure streaming is unavailable." }, 503);
+  }
   const payload = b64url(
     JSON.stringify({ u: user.id, m: body.model, f: format, exp: Math.floor(Date.now() / 1000) + 60, n: randomBytes(8).toString("hex") }),
   );
