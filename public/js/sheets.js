@@ -101,7 +101,6 @@ export function openSettings() {
        <select id="set-translator">${Object.entries(TRANSLATORS).map(([id, t]) => `<option value="${id}" ${s.translator === id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>
      <label class="field"><span>Gemini translation model</span><input id="set-gmodel" value="${esc(s.translatorModels.google)}" autocapitalize="none" spellcheck="false" /></label>
      <label class="field"><span>OpenRouter translation model</span><input id="set-ormodel" value="${esc(s.translatorModels.openrouter)}" autocapitalize="none" spellcheck="false" /></label>
-     <label class="field"><span>OpenRouter transcription model (audio-capable)</span><input id="set-orstt" value="${esc(s.openrouterSttModel)}" autocapitalize="none" spellcheck="false" /></label>
      <h3>Display</h3>
      <div class="row"><span>Show pinyin</span><input type="checkbox" id="set-pinyin" ${s.pinyin ? "checked" : ""} /></div>
      <div class="row"><span>Side by side on wide screens</span><input type="checkbox" id="set-side" ${s.sideBySide ? "checked" : ""} /></div>
@@ -119,7 +118,6 @@ export function openSettings() {
   $("set-translator").onchange = (e) => ((s.translator = e.target.value), save());
   $("set-gmodel").onchange = (e) => ((s.translatorModels.google = e.target.value.trim() || TRANSLATORS.google.defaultModel), save());
   $("set-ormodel").onchange = (e) => ((s.translatorModels.openrouter = e.target.value.trim() || TRANSLATORS.openrouter.defaultModel), save());
-  $("set-orstt").onchange = (e) => ((s.openrouterSttModel = e.target.value.trim() || "google/gemini-3.8-flash"), save());
   $("set-pinyin").onchange = (e) => {
     $("pinyin-toggle").checked = e.target.checked;
     $("pinyin-toggle").dispatchEvent(new Event("change"));
