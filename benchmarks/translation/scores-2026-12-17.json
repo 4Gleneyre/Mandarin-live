@@ -3,7 +3,7 @@
   "model": "anthropic/claude-haiku-5.5",
   "id": "c20",
   "F": 10,
-  "P": 8
+  "P": 9
  },
  {
   "model": "minimax/minimax-m3.1-flash",
@@ -15,7 +15,7 @@
   "model": "mistralai/mistral-5-nano",
   "id": "c20",
   "F": 8,
-  "P": 9
+  "P": 10
  },
  {
   "model": "google/gemini-3.5-flash-lite",
@@ -45,259 +45,546 @@
   "model": "qwen/qwen3.8-flash",
   "id": "c20",
   "F": 10,
-  "P": 8
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c20",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c20",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c20",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c20",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c20",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c20",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c20",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c20",
+  "F": 10,
+  "P": 9
  },
  {
   "model": "anthropic/claude-haiku-5.5",
-  "id": "c02",
+  "id": "c04",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c04",
+  "F": 9,
+  "P": 7
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c04",
+  "F": 5,
+  "P": 7
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c04",
   "F": 7,
-  "P": 10
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c02",
-  "F": 8,
-  "P": 10
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c02",
-  "F": 10,
-  "P": 10
+  "P": 6
  },
  {
   "model": "openai/gpt-6-luna",
-  "id": "c02",
+  "id": "c04",
   "F": 8,
   "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c02",
-  "F": 10,
-  "P": 10
  },
  {
   "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c02",
-  "F": 8,
-  "P": 9
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c02",
-  "F": 8,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c02",
-  "F": 8,
-  "P": 10
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c18",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c18",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c18",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c18",
-  "F": 10,
-  "P": 7
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c18",
-  "F": 10,
-  "P": 7
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c18",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c18",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c18",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c11",
-  "F": 8,
-  "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c11",
+  "id": "c04",
   "F": 9,
   "P": 8
  },
  {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c11",
-  "F": 10,
-  "P": 10
+  "model": "google/gemini-4-hydrogen",
+  "id": "c04",
+  "F": 8,
+  "P": 7
  },
  {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c11",
+  "model": "qwen/qwen3.8-flash",
+  "id": "c04",
+  "F": 7,
+  "P": 8
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c04",
+  "F": 6,
+  "P": 8
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c04",
   "F": 9,
-  "P": 9
+  "P": 7
  },
  {
-  "model": "openai/gpt-6-luna",
-  "id": "c11",
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c04",
   "F": 7,
   "P": 7
  },
  {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c11",
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c04",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c04",
+  "F": 9,
+  "P": 6
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c04",
   "F": 9,
   "P": 9
  },
  {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c11",
-  "F": 10,
-  "P": 9
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c04",
+  "F": 7,
+  "P": 1
  },
  {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c11",
-  "F": 9,
-  "P": 9
+  "model": "tencent/hy4-flash",
+  "id": "c04",
+  "F": 9
  },
  {
   "model": "anthropic/claude-haiku-5.5",
-  "id": "c10",
-  "F": 10,
-  "P": 10
+  "id": "c17",
+  "F": 8,
+  "P": 8
  },
  {
   "model": "minimax/minimax-m3.1-flash",
-  "id": "c10",
-  "F": 10,
-  "P": 9
+  "id": "c17",
+  "F": 8,
+  "P": 7
  },
  {
   "model": "google/gemini-3.5-flash-lite",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c10",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c08",
-  "F": 10,
-  "P": 3
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c08",
-  "F": 10,
-  "P": 3
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c08",
-  "F": 9,
+  "id": "c17",
+  "F": 8,
   "P": 8
  },
  {
   "model": "mistralai/mistral-5-nano",
-  "id": "c08",
-  "F": 10,
-  "P": 8
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c08",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c08",
-  "F": 9,
-  "P": 8
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c08",
-  "F": 9,
-  "P": 8
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c08",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c05",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c05",
+  "id": "c17",
   "F": 7,
   "P": 7
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c17",
+  "F": 6,
+  "P": 8
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c17",
+  "F": 8,
+  "P": 7
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c17",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c17",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c17",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c12",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c12",
+  "F": 8,
+  "P": 8
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c12",
+  "F": 8,
+  "P": 7
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c12",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c12",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c12",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c12",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c12",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c12",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c18",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c18",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c18",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c18",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c18",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c18",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c18",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c18",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c14",
+  "F": 9,
+  "P": 7
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c14",
+  "F": 7,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c14",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c14",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c14",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c14",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c05",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c05",
+  "F": 8,
+  "P": 8
  },
  {
   "model": "google/gemini-3.5-flash-lite",
@@ -309,7 +596,7 @@
   "model": "mistralai/mistral-5-nano",
   "id": "c05",
   "F": 10,
-  "P": 8
+  "P": 9
  },
  {
   "model": "openai/gpt-6-luna",
@@ -320,7 +607,7 @@
  {
   "model": "deepseek/deepseek-v4.1-flash",
   "id": "c05",
-  "F": 9,
+  "F": 10,
   "P": 7
  },
  {
@@ -336,195 +623,147 @@
   "P": 6
  },
  {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c15",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c05",
+  "F": 7,
+  "P": 6
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c05",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c05",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c05",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c05",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c05",
   "F": 9,
   "P": 7
  },
  {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c05",
+  "F": 7,
+  "P": 7
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c05",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c07",
+  "F": 10,
+  "P": 10
+ },
+ {
   "model": "minimax/minimax-m3.1-flash",
-  "id": "c15",
+  "id": "c07",
   "F": 9,
   "P": 7
  },
  {
   "model": "google/gemini-3.5-flash-lite",
-  "id": "c15",
+  "id": "c07",
   "F": 9,
-  "P": 9
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c15",
-  "F": 8,
-  "P": 9
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c15",
-  "F": 9,
-  "P": 8
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c15",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c15",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c15",
-  "F": 8,
-  "P": 8
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c12",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c12",
-  "F": 8,
-  "P": 8
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c12",
-  "F": 10,
   "P": 10
  },
  {
   "model": "mistralai/mistral-5-nano",
-  "id": "c12",
-  "F": 8,
+  "id": "c07",
+  "F": 10,
   "P": 7
  },
  {
   "model": "openai/gpt-6-luna",
-  "id": "c12",
-  "F": 10,
-  "P": 10
+  "id": "c07",
+  "F": 9,
+  "P": 7
  },
  {
   "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c12",
+  "id": "c07",
   "F": 10,
   "P": 10
  },
  {
   "model": "google/gemini-4-hydrogen",
-  "id": "c12",
+  "id": "c07",
   "F": 10,
   "P": 10
  },
  {
   "model": "qwen/qwen3.8-flash",
-  "id": "c12",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c01",
+  "id": "c07",
   "F": 9,
-  "P": 9
+  "P": 1
  },
  {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c01",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c07",
+  "F": 9,
+  "P": 3
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c07",
   "F": 10,
   "P": 10
  },
  {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c01",
-  "F": 9,
-  "P": 8
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c01",
-  "F": 9,
-  "P": 7
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c01",
-  "F": 9,
-  "P": 10
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c01",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c01",
-  "F": 9,
-  "P": 9
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c01",
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c07",
   "F": 10,
   "P": 9
  },
  {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c04",
-  "F": 8,
+  "model": "mistralai/mistral-5-flash",
+  "id": "c07",
+  "F": 10,
   "P": 9
  },
  {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c04",
-  "F": 9,
-  "P": 8
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c04",
-  "F": 5,
-  "P": 7
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c04",
-  "F": 6,
-  "P": 7
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c04",
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c07",
   "F": 9,
   "P": 10
  },
  {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c04",
-  "F": 9,
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c07",
+  "F": 10,
   "P": 9
  },
  {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c04",
-  "F": 8,
-  "P": 8
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c07",
+  "F": 10,
+  "P": 10
  },
  {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c04",
-  "F": 8,
+  "model": "tencent/hy4-flash",
+  "id": "c07",
+  "F": 10,
   "P": 9
  },
  {
@@ -549,7 +788,7 @@
   "model": "mistralai/mistral-5-nano",
   "id": "c06",
   "F": 10,
-  "P": 7
+  "P": 8
  },
  {
   "model": "openai/gpt-6-luna",
@@ -567,258 +806,450 @@
   "model": "google/gemini-4-hydrogen",
   "id": "c06",
   "F": 9,
-  "P": 7
+  "P": 8
  },
  {
   "model": "qwen/qwen3.8-flash",
+  "id": "c06",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c06",
+  "F": 7,
+  "P": 10
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c06",
+  "F": 6,
+  "P": 6
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c06",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c06",
+  "F": 5,
+  "P": 6
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c06",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c06",
+  "F": 8,
+  "P": 6
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c06",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
   "id": "c06",
   "F": 8,
   "P": 10
  },
  {
   "model": "anthropic/claude-haiku-5.5",
-  "id": "c17",
-  "F": 8,
-  "P": 9
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c17",
-  "F": 8,
-  "P": 8
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c17",
-  "F": 8,
-  "P": 9
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c17",
-  "F": 7,
-  "P": 7
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c17",
+  "id": "c11",
   "F": 9,
   "P": 9
  },
  {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c17",
-  "F": 8,
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c11",
+  "F": 9,
   "P": 9
  },
  {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c17",
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c11",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c11",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c11",
   "F": 8,
   "P": 8
  },
  {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c11",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c11",
+  "F": 10,
+  "P": 10
+ },
+ {
   "model": "qwen/qwen3.8-flash",
-  "id": "c17",
-  "F": 8,
+  "id": "c11",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c11",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c11",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c11",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c11",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c11",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c11",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c11",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c11",
+  "F": 10,
   "P": 9
  },
  {
   "model": "anthropic/claude-haiku-5.5",
-  "id": "c16",
+  "id": "c10",
   "F": 9,
   "P": 10
  },
  {
   "model": "minimax/minimax-m3.1-flash",
-  "id": "c16",
+  "id": "c10",
   "F": 9,
+  "P": 8
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c10",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c10",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c08",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c08",
+  "F": 10,
   "P": 3
  },
  {
   "model": "google/gemini-3.5-flash-lite",
-  "id": "c16",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c16",
-  "F": 10,
-  "P": 2
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c16",
-  "F": 10,
-  "P": 6
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c16",
-  "F": 10,
-  "P": 2
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c16",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c16",
-  "F": 10,
-  "P": 2
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c14",
+  "id": "c08",
   "F": 9,
-  "P": 7
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c14",
-  "F": 8,
-  "P": 10
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c14",
-  "F": 7,
-  "P": 9
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c14",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c14",
-  "F": 9,
-  "P": 10
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c14",
-  "F": 9,
-  "P": 10
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c14",
-  "F": 9,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c14",
-  "F": 8,
-  "P": 10
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c07",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c07",
-  "F": 9,
-  "P": 6
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c07",
-  "F": 9,
-  "P": 10
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c07",
-  "F": 10,
-  "P": 6
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c07",
-  "F": 8,
-  "P": 6
- },
- {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c07",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c07",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c07",
-  "F": 9,
-  "P": 1
- },
- {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c09",
-  "F": 10,
-  "P": 2
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c09",
-  "F": 10,
-  "P": 9
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c09",
-  "F": 10,
   "P": 8
  },
  {
   "model": "mistralai/mistral-5-nano",
-  "id": "c09",
+  "id": "c08",
   "F": 10,
   "P": 5
  },
  {
   "model": "openai/gpt-6-luna",
-  "id": "c09",
+  "id": "c08",
   "F": 10,
-  "P": 6
+  "P": 5
  },
  {
   "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c09",
-  "F": 10,
-  "P": 7
+  "id": "c08",
+  "F": 8,
+  "P": 5
  },
  {
   "model": "google/gemini-4-hydrogen",
-  "id": "c09",
-  "F": 10,
-  "P": 10
+  "id": "c08",
+  "F": 8,
+  "P": 5
  },
  {
   "model": "qwen/qwen3.8-flash",
-  "id": "c09",
-  "F": 10,
+  "id": "c08",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c08",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c08",
+  "F": 9,
+  "P": 5
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c08",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c08",
+  "F": 9,
+  "P": 5
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c08",
+  "F": 9,
+  "P": 4
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c08",
+  "F": 9,
+  "P": 4
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c08",
+  "F": 9,
+  "P": 2
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c08",
+  "F": 9,
   "P": 1
  },
  {
   "model": "anthropic/claude-haiku-5.5",
-  "id": "c13",
+  "id": "c01",
   "F": 9,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c01",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c01",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c01",
+  "F": 9,
+  "P": 7
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c01",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c01",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c01",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c01",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c01",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c01",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c01",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c13",
+  "F": 10,
   "P": 6
  },
  {
@@ -843,73 +1274,73 @@
   "model": "openai/gpt-6-luna",
   "id": "c13",
   "F": 9,
-  "P": 10
+  "P": 9
  },
  {
   "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c13",
-  "F": 10,
-  "P": 10
- },
- {
-  "model": "google/gemini-4-hydrogen",
   "id": "c13",
   "F": 10,
   "P": 9
  },
  {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c13",
+  "F": 10,
+  "P": 8
+ },
+ {
   "model": "qwen/qwen3.8-flash",
   "id": "c13",
   "F": 10,
   "P": 6
  },
  {
-  "model": "anthropic/claude-haiku-5.5",
-  "id": "c03",
-  "F": 10,
-  "P": 5
- },
- {
-  "model": "minimax/minimax-m3.1-flash",
-  "id": "c03",
-  "F": 7,
-  "P": 3
- },
- {
-  "model": "google/gemini-3.5-flash-lite",
-  "id": "c03",
-  "F": 10,
-  "P": 3
- },
- {
-  "model": "mistralai/mistral-5-nano",
-  "id": "c03",
-  "F": 6,
-  "P": 2
- },
- {
-  "model": "openai/gpt-6-luna",
-  "id": "c03",
-  "F": 6,
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c13",
+  "F": 9,
   "P": 6
  },
  {
-  "model": "deepseek/deepseek-v4.1-flash",
-  "id": "c03",
+  "model": "meta/muse-ember-1.1",
+  "id": "c13",
   "F": 10,
-  "P": 1
+  "P": 6
  },
  {
-  "model": "qwen/qwen3.8-flash",
-  "id": "c03",
-  "F": 6,
-  "P": 1
+  "model": "mistralai/mistral-5-flash",
+  "id": "c13",
+  "F": 10,
+  "P": 9
  },
  {
-  "model": "google/gemini-4-hydrogen",
-  "id": "c03",
-  "F": 9,
-  "P": 8
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c13",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c13",
+  "F": 10,
+  "P": 6
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c13",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c13",
+  "F": 10,
+  "P": 6
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c13",
+  "F": 10,
+  "P": 10
  },
  {
   "model": "anthropic/claude-haiku-5.5",
@@ -927,7 +1358,7 @@
   "model": "google/gemini-3.5-flash-lite",
   "id": "c19",
   "F": 10,
-  "P": 7
+  "P": 6
  },
  {
   "model": "mistralai/mistral-5-nano",
@@ -945,18 +1376,546 @@
   "model": "deepseek/deepseek-v4.1-flash",
   "id": "c19",
   "F": 10,
-  "P": 7
+  "P": 6
  },
  {
   "model": "google/gemini-4-hydrogen",
   "id": "c19",
   "F": 10,
-  "P": 10
+  "P": 9
  },
  {
   "model": "qwen/qwen3.8-flash",
   "id": "c19",
   "F": 10,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c19",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c19",
+  "F": 10,
   "P": 10
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c19",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c19",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c19",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c19",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c19",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c19",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c02",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c02",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c02",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c02",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c02",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c02",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c02",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c02",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c02",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c02",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c02",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c02",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c02",
+  "F": 8,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c02",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c02",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c02",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c15",
+  "F": 9,
+  "P": 6
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c15",
+  "F": 9,
+  "P": 6
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c15",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c15",
+  "F": 8,
+  "P": 9
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c15",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c15",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c15",
+  "F": 7,
+  "P": 5
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c15",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c15",
+  "F": 9,
+  "P": 6
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c15",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c15",
+  "F": 9,
+  "P": 7
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c16",
+  "F": 9,
+  "P": 10
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c16",
+  "F": 9,
+  "P": 4
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c16",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c16",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c16",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c16",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c16",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c16",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c16",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c16",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c16",
+  "F": 9,
+  "P": 3
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c16",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c16",
+  "F": 10,
+  "P": 10
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c16",
+  "F": 8,
+  "P": 2
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c16",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c16",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c09",
+  "F": 9,
+  "P": 2
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c09",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c09",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c09",
+  "F": 9,
+  "P": 6
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c09",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c09",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c09",
+  "F": 10,
+  "P": 9
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c09",
+  "F": 9,
+  "P": 1
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c09",
+  "F": 10,
+  "P": 6
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c09",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c09",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c09",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c09",
+  "F": 10,
+  "P": 8
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c09",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c09",
+  "F": 9,
+  "P": 9
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c09",
+  "F": 10,
+  "P": 7
+ },
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "id": "c03",
+  "F": 10,
+  "P": 4
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "id": "c03",
+  "F": 6,
+  "P": 2
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "id": "c03",
+  "F": 10,
+  "P": 2
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "id": "c03",
+  "F": 5,
+  "P": 2
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "id": "c03",
+  "F": 5,
+  "P": 5
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "id": "c03",
+  "F": 10,
+  "P": 1
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "id": "c03",
+  "F": 5,
+  "P": 1
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "id": "c03",
+  "F": 9,
+  "P": 8
+ },
+ {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "id": "c03",
+  "F": 9,
+  "P": 4
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "id": "c03",
+  "F": 10,
+  "P": 6
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "id": "c03",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "id": "c03",
+  "F": 10,
+  "P": 3
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "id": "c03",
+  "F": 10,
+  "P": 6
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "id": "c03",
+  "F": 10,
+  "P": 4
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "id": "c03",
+  "F": 10,
+  "P": 4
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "id": "c03",
+  "F": 10,
+  "P": 1
  }
 ]

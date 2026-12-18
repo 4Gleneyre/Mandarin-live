@@ -1,13 +1,24 @@
 [
  {
+  "model": "xiaomi/mimo-v2.6-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 444,
+  "ttft_p90": 702,
+  "total_med": 489,
+  "full_score": "8.80",
+  "fragment_score": "7.85",
+  "cost_per_1000": "0.030"
+ },
+ {
   "model": "anthropic/claude-haiku-5.5",
   "ok": "20/20",
   "errors": "",
   "ttft_med": 465,
   "ttft_p90": 981,
   "total_med": 630,
-  "full_score": "9.10",
-  "fragment_score": "7.35",
+  "full_score": "9.20",
+  "fragment_score": "7.25",
   "cost_per_1000": "0.030"
  },
  {
@@ -18,7 +29,7 @@
   "ttft_p90": 1522,
   "total_med": 604,
   "full_score": "8.55",
-  "fragment_score": "6.75",
+  "fragment_score": "6.65",
   "cost_per_1000": "0.040"
  },
  {
@@ -28,9 +39,31 @@
   "ttft_med": 708,
   "ttft_p90": 1040,
   "total_med": 850,
-  "full_score": "9.25",
-  "fragment_score": "8.55",
+  "full_score": "9.20",
+  "fragment_score": "8.25",
   "cost_per_1000": "0.064"
+ },
+ {
+  "model": "meta/muse-ember-1.1",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 713,
+  "ttft_p90": 1011,
+  "total_med": 759,
+  "full_score": "9.15",
+  "fragment_score": "8.60",
+  "cost_per_1000": "0.053"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 721,
+  "ttft_p90": 1816,
+  "total_med": 805,
+  "full_score": "9.05",
+  "fragment_score": "8.50",
+  "cost_per_1000": "0.043"
  },
  {
   "model": "openai/gpt-6-luna",
@@ -39,8 +72,8 @@
   "ttft_med": 761,
   "ttft_p90": 1548,
   "total_med": 835,
-  "full_score": "8.90",
-  "fragment_score": "8.30",
+  "full_score": "8.80",
+  "fragment_score": "8.15",
   "cost_per_1000": "0.000"
  },
  {
@@ -50,9 +83,42 @@
   "ttft_med": 905,
   "ttft_p90": 1360,
   "total_med": 945,
-  "full_score": "9.05",
-  "fragment_score": "7.05",
+  "full_score": "8.95",
+  "fragment_score": "7.15",
   "cost_per_1000": "0.031"
+ },
+ {
+  "model": "mistralai/mistral-5-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 991,
+  "ttft_p90": 1688,
+  "total_med": 1039,
+  "full_score": "9.15",
+  "fragment_score": "7.90",
+  "cost_per_1000": "0.061"
+ },
+ {
+  "model": "baidu/ernie-5.5-flash-preview",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 1064,
+  "ttft_p90": 2525,
+  "total_med": 1079,
+  "full_score": "9.25",
+  "fragment_score": "8.50",
+  "cost_per_1000": "0.229"
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 1440,
+  "ttft_p90": 3594,
+  "total_med": 1504,
+  "full_score": "9.30",
+  "fragment_score": "7.90",
+  "cost_per_1000": "0.085"
  },
  {
   "model": "deepseek/deepseek-v4.1-flash",
@@ -61,9 +127,20 @@
   "ttft_med": 1512,
   "ttft_p90": 4434,
   "total_med": 1542,
-  "full_score": "9.50",
-  "fragment_score": "8.25",
+  "full_score": "9.35",
+  "fragment_score": "8.00",
   "cost_per_1000": "0.156"
+ },
+ {
+  "model": "z-ai/glm-5.3-flashx",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 1716,
+  "ttft_p90": 2761,
+  "total_med": 1952,
+  "full_score": "9.10",
+  "fragment_score": "7.30",
+  "cost_per_1000": "0.048"
  },
  {
   "model": "google/gemini-4-hydrogen",
@@ -72,9 +149,20 @@
   "ttft_med": 3005,
   "ttft_p90": 4337,
   "total_med": 3381,
-  "full_score": "9.40",
-  "fragment_score": "9.25",
+  "full_score": "9.35",
+  "fragment_score": "8.95",
   "cost_per_1000": "2.584"
+ },
+ {
+  "model": "tencent/hy4-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 3077,
+  "ttft_p90": 12766,
+  "total_med": 3112,
+  "full_score": "9.40",
+  "fragment_score": "7.80",
+  "cost_per_1000": "0.100"
  },
  {
   "model": "qwen/qwen3.8-flash",
@@ -83,7 +171,7 @@
   "ttft_med": 11184,
   "ttft_p90": 20159,
   "total_med": 11403,
-  "full_score": "9.00",
+  "full_score": "8.80",
   "fragment_score": "7.35",
   "cost_per_1000": "0.494"
  }
