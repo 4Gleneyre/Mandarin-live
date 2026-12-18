@@ -117,6 +117,7 @@ export const SHARED_AZURE_SPEECH = {
 };
 
 export const serverKeyFlags = () => ({
+  azureStream: Boolean(process.env.AZURE_STREAMING_ENABLED === "true" && process.env.RELAY_URL && process.env.RELAY_SECRET),
   azure: Boolean(SHARED_AZURE_SPEECH.key && /^[a-z0-9-]{2,64}$/i.test(SHARED_AZURE_SPEECH.resource)),
   google: Boolean(SERVER_KEYS.google),
   openrouter: Boolean(SERVER_KEYS.openrouter),

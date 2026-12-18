@@ -61,6 +61,16 @@ export const TRANSCRIBERS = [
   streamViaAllModels("am-gpt-live-transcribe", "OpenAI GPT Live Transcribe", "OpenAI via AllModels", "openai/gpt-live-transcribe"),
   viaAllModels("am-gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "Google via AllModels", "gemini/gemini-3-5-transcribe", { note: "After each pause." }),
   {
+    id: "mai-transcribe-2-streaming",
+    name: "Microsoft MAI-Transcribe-2 Streaming",
+    vendor: "Microsoft Azure",
+    kind: "relay-stream",
+    model: "azure/mai-transcribe-2-streaming",
+    key: "azureStream",
+    sharedOnly: true,
+    note: "Live stream. Text appears while you speak.",
+  },
+  {
     id: "mai-transcribe-2.5",
     name: "Microsoft MAI-Transcribe-2.5",
     vendor: "Microsoft Azure",
