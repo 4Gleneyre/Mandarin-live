@@ -1,0 +1,90 @@
+[
+ {
+  "model": "anthropic/claude-haiku-5.5",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 465,
+  "ttft_p90": 981,
+  "total_med": 630,
+  "full_score": "9.10",
+  "fragment_score": "7.35",
+  "cost_per_1000": "0.030"
+ },
+ {
+  "model": "minimax/minimax-m3.1-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 547,
+  "ttft_p90": 1522,
+  "total_med": 604,
+  "full_score": "8.55",
+  "fragment_score": "6.75",
+  "cost_per_1000": "0.040"
+ },
+ {
+  "model": "google/gemini-3.5-flash-lite",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 708,
+  "ttft_p90": 1040,
+  "total_med": 850,
+  "full_score": "9.25",
+  "fragment_score": "8.55",
+  "cost_per_1000": "0.064"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 761,
+  "ttft_p90": 1548,
+  "total_med": 835,
+  "full_score": "8.90",
+  "fragment_score": "8.30",
+  "cost_per_1000": "0.000"
+ },
+ {
+  "model": "mistralai/mistral-5-nano",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 905,
+  "ttft_p90": 1360,
+  "total_med": 945,
+  "full_score": "9.05",
+  "fragment_score": "7.05",
+  "cost_per_1000": "0.031"
+ },
+ {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 1512,
+  "ttft_p90": 4434,
+  "total_med": 1542,
+  "full_score": "9.50",
+  "fragment_score": "8.25",
+  "cost_per_1000": "0.156"
+ },
+ {
+  "model": "google/gemini-4-hydrogen",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 3005,
+  "ttft_p90": 4337,
+  "total_med": 3381,
+  "full_score": "9.40",
+  "fragment_score": "9.25",
+  "cost_per_1000": "2.584"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "ok": "20/20",
+  "errors": "",
+  "ttft_med": 11184,
+  "ttft_p90": 20159,
+  "total_med": 11403,
+  "full_score": "9.00",
+  "fragment_score": "7.35",
+  "cost_per_1000": "0.494"
+ }
+]
