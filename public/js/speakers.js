@@ -6,7 +6,7 @@ export const speakerColor = (n) => ((n - 1) % 6) + 1;
 const PUNCT = /^[\s\p{P}\p{S}]*$/u;
 const LEADING = /^[\s.…—\-，。、,？！?!；;]+/u;
 // Shorter than this, a change of speaker inside a phrase is taken as a mislabel rather than a real one.
-const MIN_RUN = 3;
+const MIN_RUN = 4;
 
 const size = (text) => [...text.replace(/[\s\p{P}\p{S}]/gu, "")].length;
 
