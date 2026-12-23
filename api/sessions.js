@@ -51,6 +51,7 @@ export async function PUT(request) {
         zh: String(s.zh ?? "").slice(0, 4000),
         en: String(s.en ?? "").slice(0, 8000),
         t: Number(s.t) || 0,
+        ...(Number.isInteger(s.sp) && s.sp > 0 && s.sp < 1000 ? { sp: s.sp } : {}),
       }))
     : [];
   const title = String(body.title ?? "").slice(0, 200);

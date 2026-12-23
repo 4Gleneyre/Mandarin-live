@@ -1,8 +1,8 @@
 // App shell cache: network first (so updates show at once), cache when offline. API calls are never cached.
-const CACHE = "mandarin-live-v1";
+const CACHE = "mandarin-live-v2";
 const SHELL = [
   "/", "/index.html", "/styles.css", "/manifest.webmanifest",
-  "/js/main.js", "/js/audio.js", "/js/pcm-worklet.js", "/js/engines.js", "/js/models.js", "/js/settings.js",
+  "/js/main.js", "/js/audio.js", "/js/pcm-worklet.js", "/js/engines.js", "/js/speakers.js", "/js/models.js", "/js/settings.js",
   "/js/store.js", "/js/auth.js", "/js/sheets.js", "/js/history.js", "/js/pinyin.js",
   "/icons/icon-192.png", "/icons/icon-512.png",
 ];

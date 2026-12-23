@@ -1,5 +1,6 @@
 // Saved sessions: IndexedDB on the device, synced to the signed-in account on the server.
-// A session: {id, title, model, translator, startedAt, updatedAt, segments: [{id, zh, en, t, m}], deleted, dirty}
+// A session: {id, title, model, translator, startedAt, updatedAt, segments: [{id, zh, en, t, m, sp}], deleted, dirty}
+// sp is the speaker's number (1, 2, …), on models that tell speakers apart.
 
 let dbPromise = null;
 let dbName = null;
@@ -110,8 +111,11 @@ export async function loadSession(id) {
 
 export function sessionText(session, { pinyinOf } = {}) {
   const lines = [`${session.title}`, ""];
+  let speaker = null;
   for (const seg of session.segments ?? []) {
     if (!seg.zh && !seg.en) continue;
+    if (seg.sp && seg.sp !== speaker) lines.push(`Speaker ${seg.sp}:`);
+    speaker = seg.sp ?? null;
     if (seg.zh) lines.push(seg.zh);
     if (pinyinOf && seg.zh) lines.push(pinyinOf(seg.zh));
     if (seg.en) lines.push(seg.en);

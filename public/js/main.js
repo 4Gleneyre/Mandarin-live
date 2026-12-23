@@ -7,6 +7,7 @@ import { openStore, saveSession, sync } from "./store.js";
 import { initAuth } from "./auth.js";
 import { initSheets, openModels } from "./sheets.js";
 import { initHistory, refreshHistory } from "./history.js";
+import { speakerColor } from "./speakers.js";
 import { pinyinOf, loadPinyin } from "./pinyin.js";
 
 const $ = (id) => document.getElementById(id);
@@ -27,7 +28,7 @@ const CJK = "\u3000-\u303f\u4e00-\u9fff\uff00-\uffef";
 const FULL = { ",": "，", ".": "。", "?": "？", "!": "！", ":": "：", ";": "；" };
 const tidyZh = (s) =>
   s
-    .replace(new RegExp(`(?<=[${CJK}])\\s*([,.?!:;])(?!\\d)\\s*`, "g"), (_, p) => FULL[p])
+    .replace(new RegExp(`(?<=[${CJK}])\\s*([,.?!:;])(?![\\d.])\\s*`, "g"), (_, p) => FULL[p])
     .replace(new RegExp(`(?<=[${CJK}0-9])\\s+(?=[${CJK}])|(?<=[${CJK}])\\s+(?=[0-9])`, "g"), "")
     .trim();
 
@@ -65,9 +66,10 @@ function newSession() {
 const segEls = new Map();
 let stickToBottom = true;
 
-function segmentHtml(seg, live) {
+function segmentHtml(seg, live, showSpeaker) {
   const zh = tidyZh(seg.zh || "");
   const parts = [];
+  if (showSpeaker) parts.push(`<div class="spk">Speaker ${Number(seg.sp)}</div>`);
   if (seg.pending && !zh) parts.push(`<div class="pending">Transcribing…</div>`);
   if (zh || seg.zhPartial)
     parts.push(`<div class="zh">${esc(zh)}${seg.zhPartial ? `<span class="partial">${esc(tidyZh(seg.zhPartial))}</span>` : ""}</div>`);
@@ -98,13 +100,39 @@ function renderSegment(seg, live) {
   let el = segEls.get(seg.id);
   if (!el) {
     el = document.createElement("div");
-    el.className = "seg";
-    $("transcript").appendChild(el);
+    // A line can belong before ones already shown (a phrase split by speaker after the next one began).
+    const segs = shownSegments();
+    const next = segs.slice(segs.indexOf(seg) + 1).find((s) => segEls.has(s.id));
+    $("transcript").insertBefore(el, next ? segEls.get(next.id) : null);
     segEls.set(seg.id, el);
   }
-  const html = segmentHtml(seg, live);
-  if (el.innerHTML !== html) el.innerHTML = html;
+  paint(seg, el, live);
   if (stickToBottom) $("transcript").scrollTop = $("transcript").scrollHeight;
+}
+
+const shownSegments = () => ((state.viewing ?? state.session)?.segments ?? []).filter((s) => !s.drop);
+
+/** Draws one line. Its speaker is named only where the speaker changes; the colored edge marks every line. */
+function paint(seg, el, live, prev = previousShown(seg)) {
+  const showSpeaker = Boolean(seg.sp) && prev?.sp !== seg.sp;
+  const html = segmentHtml(seg, live, showSpeaker);
+  if (el.innerHTML !== html) el.innerHTML = html;
+  el.className = `seg${seg.sp ? " by-speaker" : ""}${showSpeaker ? " new-speaker" : ""}`;
+  if (seg.sp) el.style.setProperty("--spk", `var(--spk${speakerColor(seg.sp)})`);
+}
+
+function previousShown(seg) {
+  const all = (state.viewing ?? state.session)?.segments ?? [];
+  for (let i = all.lastIndexOf(seg) - 1; i >= 0; i--) if (!all[i].drop) return all[i];
+  return null;
+}
+
+/** After a line is added, dropped, or changes speaker, the one after it may need its name shown or hidden. */
+function repaintNext(seg) {
+  const all = (state.viewing ?? state.session)?.segments ?? [];
+  const next = all.slice(all.lastIndexOf(seg) + 1).find((s) => !s.drop);
+  const el = next && segEls.get(next.id);
+  if (el) paint(next, el, !state.viewing);
 }
 
 /* ---------- the sink engines write into ---------- */
@@ -117,25 +145,32 @@ function scheduleSave() {
 function persist() {
   const s = state.session;
   if (!s || !s.segments.some((x) => x.zh || x.en)) return;
-  const clean = { ...s, segments: s.segments.filter((x) => !x.drop && (x.zh || x.en)).map(({ id, zh, en, t, m }) => ({ id, zh: tidyZh(zh || ""), en: (en || "").trim(), t, m })) };
+  const clean = { ...s, segments: s.segments.filter((x) => !x.drop && (x.zh || x.en)).map(({ id, zh, en, t, m, sp }) => ({ id, zh: tidyZh(zh || ""), en: (en || "").trim(), t, m, ...(sp ? { sp } : {}) })) };
   saveSession(clean).then(() => refreshHistory());
 }
 
 function makeSink(session, modelName) {
   const find = (id) => session.segments.find((s) => s.id === id);
   return {
-    begin(meta) {
+    /** Adds a line at the end, or right after the line `after`. */
+    begin(meta, after) {
       const seg = { id: uid(), zh: "", en: "", t: Date.now(), m: modelName, ...meta };
-      session.segments.push(seg);
-      if (state.session === session && !state.viewing) renderSegment(seg, true);
+      const at = after ? session.segments.findIndex((s) => s.id === after) + 1 : 0;
+      if (at) session.segments.splice(at, 0, seg);
+      else session.segments.push(seg);
+      if (state.session === session && !state.viewing) (renderSegment(seg, true), repaintNext(seg));
       return seg.id;
     },
     update(id, patch) {
       const seg = find(id);
       if (!seg) return;
+      const regroups = Boolean(patch.drop) || ("sp" in patch && patch.sp !== seg.sp);
       Object.assign(seg, patch);
+      const showing = state.session === session && !state.viewing;
       if (patch.drop) segEls.get(id)?.remove(), segEls.delete(id);
-      else if (state.session === session && !state.viewing) renderSegment(seg, true);
+      else if (showing) renderSegment(seg, true);
+      if (regroups && showing) repaintNext(seg);
+      if (patch.drop) session.segments.splice(session.segments.indexOf(seg), 1);
       scheduleSave();
     },
     append(id, field, text) {
@@ -193,7 +228,7 @@ function buildEngine(session) {
   if (t.kind === "gemini-live") return geminiLiveEngine({ key, model: t.model, speak: s.speak, sink });
   if (t.kind === "gemini-transcribe") return geminiTranscribeEngine({ key, model: t.model, sink, translate });
   if (t.kind === "openrouter") return openRouterEngine({ key, model: s.openrouterSttModel, sink, translate });
-  if (t.kind === "relay-stream") return relayStreamEngine({ model: t.model, sink, translate });
+  if (t.kind === "relay-stream") return relayStreamEngine({ model: t.model, speakers: t.speakers, speakerBase: Math.max(0, ...session.segments.map((x) => x.sp || 0)), sink, translate });
   return proxyEngine({ transcriber: t, key, extras: s.extras, sink, translate });
 }
 

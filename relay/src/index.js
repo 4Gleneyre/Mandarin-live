@@ -49,6 +49,13 @@ export default {
     if (!claims) return new Response("Sign in to Mandarin Live first", { status: 401 });
 
     const query = new URLSearchParams({ model: claims.m, audio_format: claims.f, language: "zh" });
+    if (claims.s) {
+      // Speaker labels: ElevenLabs' own events, since only those say when two speakers turn out to be one.
+      // A shorter pause than its default 1.5 s ends a phrase, so quick back-and-forth still breaks into lines.
+      query.set("diarization", "true");
+      query.set("event_format", "provider");
+      query.set("silence_duration_ms", "600");
+    }
     const upstreamResponse = await fetch(`https://api.allmodels.io/v1/stt?${query}`, {
       headers: { Upgrade: "websocket", Authorization: `Bearer ${env.ALLMODELS_API_KEY}` },
     });

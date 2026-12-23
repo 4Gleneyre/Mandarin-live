@@ -2,6 +2,7 @@
 // sink.begin(meta) -> segment id; sink.update(id, patch); sink.append(id, field, text);
 // sink.status(text); sink.error(message).
 import { createChunker, createPlayer, framesToWav, bytesToBase64, int16ToBase64 } from "./audio.js";
+import { speakerTurns, splitLike } from "./speakers.js";
 
 // REST bases; a developer can point them at a local relay for testing (localStorage "mandarin-live:dev-bases").
 const DEV = (() => {
@@ -456,8 +457,10 @@ async function translateOnce({ engine, model, key, prompt }) {
 /**
  * AllModels streaming models through the app's relay: audio streams up as it's captured, and the
  * transcript comes back word by word (partials), with a final at each pause, which is translated.
+ * With `speakers`, the relay sends ElevenLabs' own events, which say who is talking (scribeSpeakers);
+ * new speakers are numbered after `speakerBase`.
  */
-export function relayStreamEngine({ model, sink, translate }) {
+export function relayStreamEngine({ model, speakers = false, speakerBase = 0, sink, translate }) {
   let ws = null;
   let stopping = false;
   let cur = null; // current segment id
@@ -495,7 +498,9 @@ export function relayStreamEngine({ model, sink, translate }) {
     translate(id);
   };
 
+  let bySpeaker = null;
   const onEvent = (m) => {
+    if (m.message_type) return bySpeaker?.onEvent(m);
     if (m.type === "stt.transcript.partial") {
       const text = unseen(m.text ?? "").trim();
       if (!text) return;
@@ -522,10 +527,15 @@ export function relayStreamEngine({ model, sink, translate }) {
     const response = await fetch("/api/relay-token", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ model }),
+      body: JSON.stringify({ model, speakers }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.url) throw new Error(data.error || `Couldn't start streaming (${response.status}).`);
+    if (speakers) {
+      // Each connection counts its speakers from zero again, so keep its numbers apart from earlier ones.
+      bySpeaker?.finish();
+      bySpeaker = scribeSpeakers({ sink, translate, base: bySpeaker?.highest() ?? speakerBase });
+    }
     await new Promise((resolve, reject) => {
       ws = new WebSocket(data.url);
       ws.binaryType = "arraybuffer";
@@ -545,6 +555,7 @@ export function relayStreamEngine({ model, sink, translate }) {
         clearTimeout(timer);
         if (stopping) return;
         closeSegment();
+        bySpeaker?.finish();
         if (event.code === 4401 || event.code === 4403 || event.code === 4402 || retries >= 3) {
           const why = event.code === 4402 ? "The AllModels balance ran out." : event.reason || `code ${event.code}`;
           sink.error(`Streaming stopped: ${why}`);
@@ -569,18 +580,145 @@ export function relayStreamEngine({ model, sink, translate }) {
       if (ws?.readyState === WebSocket.OPEN) {
         const silence = new Int16Array(sampleRate / 10);
         for (let i = 0; i < 8; i++) ws.send(silence.buffer.slice(0));
-        ws.send(JSON.stringify({ type: "stt.session.close" }));
-        // The relay keeps the stream open until the last final arrives, then closes.
-        await new Promise((resolve) => {
-          const t = setTimeout(resolve, 6000);
-          ws.addEventListener("close", () => (clearTimeout(t), resolve()));
-        });
+        if (bySpeaker?.active()) {
+          // ElevenLabs' own protocol: commit what's left, and wait for its speakers.
+          const labeled = bySpeaker.nextLabeled();
+          ws.send(JSON.stringify({ message_type: "input_audio_chunk", audio_base_64: "", commit: true, sample_rate: sampleRate }));
+          await Promise.race([labeled, new Promise((r) => setTimeout(r, 4000))]);
+        } else {
+          ws.send(JSON.stringify({ type: "stt.session.close" }));
+          // The relay keeps the stream open until the last final arrives, then closes.
+          await new Promise((resolve) => {
+            const t = setTimeout(resolve, 6000);
+            ws.addEventListener("close", () => (clearTimeout(t), resolve()));
+          });
+        }
       }
       stopping = true;
       try {
         ws?.close(1000);
       } catch {}
       closeSegment();
+      bySpeaker?.finish();
+    },
+  };
+}
+
+/**
+ * Scribe v3 Live's own events, as lines by speaker. While someone talks, partials carry draft speaker
+ * labels, so lines split and get their speaker as it goes; at each pause the phrase is committed, its
+ * settled labels follow at once, and its lines are translated. A line's `sp` is its speaker's number.
+ */
+export function scribeSpeakers({ sink, translate, base = 0 }) {
+  let started = false;
+  let open = null; // the phrase being spoken: {ids: [line ids], turns}
+  let last = null; // the last line shown, which new ones follow
+  let highest = base;
+  const committed = new Map(); // segment_index -> phrase waiting for its settled speakers
+  const lines = new Map(); // line id -> speaker_id
+  const merged = new Map(); // speaker_id -> the one it turned out to be
+  const heard = []; // [{start, end, speaker}] recent labels, for words a later partial leaves unlabeled
+  let waiting = [];
+
+  const real = (id) => {
+    while (merged.has(id)) id = merged.get(id);
+    return id;
+  };
+  const number = (id) => {
+    const n = base + Number(String(real(id)).replace(/\D/g, "")) + 1;
+    highest = Math.max(highest, n);
+    return n;
+  };
+  const known = (word) => {
+    if (word.start == null || word.end == null) return null;
+    const mid = (word.start + word.end) / 2;
+    for (let i = heard.length - 1; i >= 0; i--) if (heard[i].start <= mid && mid <= heard[i].end) return real(heard[i].speaker);
+    return null;
+  };
+  const turnsOf = (words) => {
+    const resolved = (words ?? []).map((w) => ({ ...w, speaker_id: w.speaker_id == null ? null : real(w.speaker_id) }));
+    const turns = speakerTurns(resolved, known);
+    for (const w of resolved) if (w.speaker_id != null && w.start != null && w.end != null) heard.push({ start: w.start, end: w.end, speaker: w.speaker_id });
+    if (heard.length > 600) heard.splice(0, heard.length - 600);
+    return turns;
+  };
+
+  /** Shows a phrase's turns as lines, reusing the ones it has. */
+  const show = (phrase, turns, patch) => {
+    turns.forEach((turn, i) => {
+      let id = phrase.ids[i];
+      if (!id) {
+        const after = phrase.ids[i - 1] ?? phrase.after;
+        id = sink.begin({}, after);
+        phrase.ids[i] = id;
+        if (last === after || !last) last = id;
+      }
+      if (turn.speaker !== null) lines.set(id, turn.speaker);
+      const speaker = lines.get(id);
+      sink.update(id, { ...patch(turn.text), ...(speaker !== undefined ? { sp: number(speaker) } : {}) });
+    });
+    for (const id of phrase.ids.splice(turns.length)) {
+      sink.update(id, { drop: true });
+      lines.delete(id);
+      if (last === id) last = phrase.ids.at(-1) ?? phrase.after;
+    }
+  };
+
+  const settle = (phrase, turns) => {
+    clearTimeout(phrase.timer);
+    show(phrase, turns, (text) => ({ zh: text, zhPartial: "" }));
+    for (const id of phrase.ids) translate(id);
+    if (!open && !committed.size) for (const done of waiting.splice(0)) done();
+  };
+
+  return {
+    active: () => started,
+    highest: () => highest,
+    nextLabeled: () => new Promise((resolve) => waiting.push(resolve)),
+    onEvent(m) {
+      started = true;
+      const type = m.message_type;
+      if (type === "partial_transcript") {
+        if (!m.text?.trim()) return;
+        open ??= { ids: [], after: last };
+        // Each partial comes first as bare text, then again with its words' times and speakers.
+        const timed = m.words?.filter((w) => w.text?.trim()).at(-1)?.start != null;
+        const turns = timed ? turnsOf(m.words) : open.turns?.length ? splitLike(open.turns, m.text.trim()) : [{ speaker: null, text: m.text.trim() }];
+        open.turns = turns;
+        show(open, turns, (text) => ({ zhPartial: text }));
+      } else if (type === "committed_transcript") {
+        const phrase = open ?? { ids: [], after: last };
+        open = null;
+        const text = m.text?.trim() ?? "";
+        const fallback = text ? (phrase.turns?.length ? splitLike(phrase.turns, text) : [{ speaker: null, text }]) : [];
+        phrase.turns = fallback;
+        committed.set(m.segment_index, phrase);
+        // Its speakers follow within moments; if they don't, keep the draft ones.
+        phrase.timer = setTimeout(() => {
+          if (committed.delete(m.segment_index)) settle(phrase, fallback);
+        }, 2500);
+      } else if (type === "diarized_transcript") {
+        const phrase = committed.get(m.segment_index);
+        if (!phrase) return;
+        committed.delete(m.segment_index);
+        const turns = m.text?.trim() ? turnsOf(m.words) : [];
+        settle(phrase, turns.length || !m.text?.trim() ? turns : phrase.turns);
+      } else if (type === "speakers_merged") {
+        const from = real(m.from_speaker_id);
+        const to = real(m.to_speaker_id);
+        if (from === to) return;
+        merged.set(from, to);
+        for (const [id, speaker] of lines) if (real(speaker) === to) sink.update(id, { sp: number(to) });
+      } else if (m.error) {
+        sink.error(`Transcription: ${m.error}`);
+      }
+    },
+    /** Keeps whatever is still in progress when the stream ends. */
+    finish() {
+      for (const [index, phrase] of committed) (committed.delete(index), settle(phrase, phrase.turns));
+      if (open?.turns) settle(open, open.turns);
+      open = null;
+      for (const done of waiting.splice(0)) done();
     },
   };
 }

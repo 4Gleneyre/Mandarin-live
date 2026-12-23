@@ -36,7 +36,7 @@ const streamViaAllModels = (id, name, vendor, model, extra = {}) => ({
 });
 
 export const TRANSCRIBERS = [
-  streamViaAllModels("am-scribe-v3-live", "ElevenLabs Scribe v3 Live", "ElevenLabs via AllModels", "elevenlabs/scribe-v3-live", { wer: 1.87, note: "Live stream. Most accurate in our Mandarin test (0.9% CER)." }),
+  streamViaAllModels("am-scribe-v3-live", "ElevenLabs Scribe v3 Live", "ElevenLabs via AllModels", "elevenlabs/scribe-v3-live", { wer: 1.87, speakers: true, note: "Live stream with speaker labels. Most accurate in our Mandarin test (0.9% CER)." }),
   {
     id: "gemini-transcribe-live-1",
     name: "Gemini Transcribe 1 (Live)",

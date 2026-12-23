@@ -1,4 +1,4 @@
-// POST {model}: a 60-second token for the streaming relay (Cloudflare Worker), signed with the
+// POST {model, speakers}: a 60-second token for the streaming relay (Cloudflare Worker), signed with the
 // secret the Worker shares. Signed-in users only; the AllModels key itself stays on the Worker.
 import { createHmac, randomBytes } from "node:crypto";
 import { currentUser, json, sameOrigin } from "./_lib.js";
@@ -10,6 +10,9 @@ const STREAMING = {
   "soniox/stt-rt-v6": "pcm_16000",
   "openai/gpt-live-transcribe": "pcm_24000",
 };
+
+// Models that label who is speaking while they stream (the relay asks for it when the page can show it).
+const SPEAKERS = new Set(["elevenlabs/scribe-v3-live"]);
 
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
 
@@ -24,7 +27,7 @@ export async function POST(request) {
   const format = STREAMING[body.model];
   if (!format) return json({ error: "That model doesn't stream." }, 400);
   const payload = b64url(
-    JSON.stringify({ u: user.id, m: body.model, f: format, exp: Math.floor(Date.now() / 1000) + 60, n: randomBytes(8).toString("hex") }),
+    JSON.stringify({ u: user.id, m: body.model, f: format, ...(body.speakers === true && SPEAKERS.has(body.model) ? { s: 1 } : {}), exp: Math.floor(Date.now() / 1000) + 60, n: randomBytes(8).toString("hex") }),
   );
   const signature = createHmac("sha256", secret).update(payload).digest("base64url");
   const wss = relay.replace(/^http/, "ws").replace(/\/+$/, "");
